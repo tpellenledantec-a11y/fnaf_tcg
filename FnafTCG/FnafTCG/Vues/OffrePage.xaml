@@ -29,7 +29,7 @@
                 <Button Text="Afficher le cours et son historique"
                     Command="{Binding ChargerQuotesCommand}" />
             </VerticalStackLayout>
-            
+
             <ActivityIndicator
                 IsRunning="{Binding EstOccupe}"
                 IsVisible="{Binding EstOccupe}" />
