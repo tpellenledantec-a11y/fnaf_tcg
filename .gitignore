@@ -1,2 +1,5 @@
-/FnafTCG/.vs
-/FnafTCG/.vs
+.vs/
+*.vsidx
+**/bin/
+**/obj/
+*.csproj.user

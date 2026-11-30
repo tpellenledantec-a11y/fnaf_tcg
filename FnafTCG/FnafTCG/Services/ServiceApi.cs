@@ -1,45 +1,91 @@
 using System.Collections.ObjectModel;
+using FnafTCG.Modeles;
+using Newtonsoft.Json;
 using System.Net.Http.Headers;
 using System.Text;
-using Newtonsoft.Json;
-using FnafTCG.Modeles;
 
 namespace FnafTCG.Services;
 
 public class ServiceApi
 {
-    #region Attributs
+    #region Attributs & Singleton
 
-    private static ServiceApi instance = new ServiceApi();
-    private HttpClient client;
+    private static readonly ServiceApi _instance = new ServiceApi();
+    private readonly HttpClient _client;
 
-    #endregion
+    public static ServiceApi Instance => _instance;
 
-    #region Constructeurs
-
-    private ServiceApi()
+    private ServiceApi() : this(new HttpClient())
     {
-        client = new HttpClient();
-        client.BaseAddress = new Uri(
-            "https://api-cartes-g3.fldsio.com/");
-        client.Timeout = TimeSpan.FromSeconds(15);
+    }
+
+    internal ServiceApi(HttpClient client)
+    {
+        _client = client;
+        _client.BaseAddress ??= new Uri("https://api-cartes-g3.fldsio.com/");
+        _client.Timeout = TimeSpan.FromSeconds(15);
     }
 
     #endregion
 
-    #region Getter/Setter
+    #region Configuration
 
-    public static ServiceApi Instance
+    public void SetAuthToken(string token)
     {
-        get { return instance; }
+        _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
     }
 
     #endregion
 
-    #region Methodes
+    #region Méthodes HTTP Générales (Génériques)
 
-    private async Task<string> LireReponseAsync(
-        HttpResponseMessage reponse)
+    // GET Générique
+    protected async Task<T?> GetAsync<T>(string endpoint)
+    {
+        using HttpResponseMessage response = await _client.GetAsync(endpoint);
+        string json = await ReadResponseOrThrowAsync(response);
+        return JsonConvert.DeserializeObject<T>(json);
+    }
+
+    // POST Générique
+    protected async Task<TResponse?> PostAsync<TRequest, TResponse>(string endpoint, TRequest data)
+    {
+        string jsonBody = JsonConvert.SerializeObject(data);
+        using StringContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+        using HttpResponseMessage response = await _client.PostAsync(endpoint, content);
+        string json = await ReadResponseOrThrowAsync(response);
+        return JsonConvert.DeserializeObject<TResponse>(json);
+    }
+
+    // PATCH Générique
+    protected async Task<TResponse?> PatchAsync<TRequest, TResponse>(string endpoint, TRequest data)
+    {
+        string jsonBody = JsonConvert.SerializeObject(data);
+        using StringContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+        using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Patch, endpoint)
+        {
+            Content = content
+        };
+
+        using HttpResponseMessage response = await _client.SendAsync(request);
+        string json = await ReadResponseOrThrowAsync(response);
+        return JsonConvert.DeserializeObject<TResponse>(json);
+    }
+
+    // DELETE Générique
+    protected async Task DeleteAsync(string endpoint)
+    {
+        using HttpResponseMessage response = await _client.DeleteAsync(endpoint);
+        await ReadResponseOrThrowAsync(response);
+    }
+
+    #endregion
+
+    #region Gestion centralisée des erreurs
+
+    private async Task<string> ReadResponseOrThrowAsync(HttpResponseMessage reponse)
     {
         string json = await reponse.Content.ReadAsStringAsync();
 
@@ -48,142 +94,94 @@ public class ServiceApi
             ErreurApi? erreur = null;
             try
             {
-                erreur = JsonConvert
-                    .DeserializeObject<ErreurApi>(json);
+                erreur = JsonConvert.DeserializeObject<ErreurApi>(json);
             }
             catch (JsonException)
             {
-                // Le serveur peut renvoyer une réponse non JSON.
+                // Le serveur peut renvoyer une réponse non JSON
             }
 
-            if (reponse.StatusCode ==
-                System.Net.HttpStatusCode.Unauthorized)
-                throw new Exception(
-                    "Connexion refusée ou expirée. Reconnectez-vous.");
+            if (reponse.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                throw new Exception("Connexion refusée ou expirée. Reconnectez-vous.");
 
-            throw new Exception(erreur?.Message ??
-                "Le serveur ne peut pas traiter la demande.");
+            throw new Exception(erreur?.Message ?? "Le serveur ne peut pas traiter la demande.");
         }
 
         return json;
     }
 
-    public async Task SeConnecterAsync(
-        string identifiant, string motDePasse)
+    #endregion
+
+    #region Méthodes Métiers (Utilisent les méthodes génériques)
+
+    public async Task<ReponseConnexion?> SeConnecterAsync(string identifiant, string motDePasse)
     {
-        DemandeConnexion demande = new DemandeConnexion
+        var demande = new DemandeConnexion
         {
             Identifiant = identifiant,
             MotDePasse = motDePasse
         };
-        string json = JsonConvert.SerializeObject(demande);
-        using StringContent contenu = new StringContent(
-            json, Encoding.UTF8, "application/json");
-        using HttpResponseMessage reponse =
-            await client.PostAsync("auth/login", contenu);
-        string resultat = await LireReponseAsync(reponse);
-        ReponseConnexion? connexion = JsonConvert
-            .DeserializeObject<ReponseConnexion>(resultat);
 
-        if (connexion == null ||
-            string.IsNullOrWhiteSpace(connexion.JetonAcces))
+        var resultat = await PostAsync<DemandeConnexion, ReponseConnexion>("auth/login", demande);
+
+        if (resultat == null || string.IsNullOrWhiteSpace(resultat.JetonAcces))
             throw new Exception("Le jeton est absent.");
 
-        client.DefaultRequestHeaders.Authorization =
-            new AuthenticationHeaderValue(
-                "Bearer", connexion.JetonAcces);
+        SetAuthToken(resultat.JetonAcces);
+        return resultat;
     }
 
-    public async Task<ObservableCollection<CartePossedee>>
-        RecupererCartesPossedeesAsync()
+    public async Task<Portefeuille?> RecupererPortefeuilleAsync()
     {
-        using HttpResponseMessage reponse =
-            await client.GetAsync("portfolio");
-        string json = await LireReponseAsync(reponse);
-        Portefeuille? portefeuille = JsonConvert
-            .DeserializeObject<Portefeuille>(json);
+        return await GetAsync<Portefeuille>("portfolio");
+    }
 
-        if (portefeuille == null)
+    public async Task<ObservableCollection<CartePossedee>> RecupererCartesPossedeesAsync()
+    {
+        Portefeuille? portefeuille = await RecupererPortefeuilleAsync();
+        return portefeuille?.CartesPossedees ??
             throw new Exception("Le portefeuille est absent.");
-
-        return portefeuille.CartesPossedees;
     }
 
-    public async Task<Offre?> RecupererOffreAsync(
-        CartePossedee cartePossedee)
+    public async Task<Offre?> RecupererOffreAsync(CartePossedee cartePossedee)
     {
-        string adresse = "cards/" +
-            cartePossedee.Carte.Identifiant + "/offers";
-        using HttpResponseMessage reponse =
-            await client.GetAsync(adresse);
-        string json = await LireReponseAsync(reponse);
-        ReponseOffres? resultat = JsonConvert
-            .DeserializeObject<ReponseOffres>(json);
-
-        if (resultat == null)
+        ReponseOffres? reponse = await GetAsync<ReponseOffres>(
+            $"cards/{cartePossedee.Carte.Identifiant}/offers");
+        if (reponse == null)
             throw new Exception("Les offres sont absentes.");
 
-        foreach (Offre offre in resultat.Offres)
-        {
-            if (offre.IdentifiantExemplaire ==
-                cartePossedee.Identifiant)
-                return offre;
-        }
-
-        return null;
+        return reponse.Offres.FirstOrDefault(offre =>
+            offre.IdentifiantExemplaire == cartePossedee.Identifiant);
     }
 
-    public async Task<Offre> CreerOffreAsync(
-        string identifiantExemplaire, decimal prix)
+    public async Task<IReadOnlyList<Quote>> RecupererQuotesAsync(string identifiantCarte)
     {
-        DemandeCreationOffre demande = new DemandeCreationOffre
+        // Le portefeuille ne contient pas de quote : charger l'historique de la carte.
+        ReponseQuotes? reponse = await GetAsync<ReponseQuotes>(
+            $"cards/{identifiantCarte}/quotes?limit=120");
+        return reponse?.Items ?? throw new Exception("Les cotations sont absentes.");
+    }
+
+    public async Task<Offre?> CreerOffreAsync(string identifiantExemplaire, decimal prix)
+    {
+        var demande = new DemandeCreationOffre
         {
             IdentifiantExemplaire = identifiantExemplaire,
             Prix = prix
         };
-        string json = JsonConvert.SerializeObject(demande);
-        using StringContent contenu = new StringContent(
-            json, Encoding.UTF8, "application/json");
-        using HttpResponseMessage reponse =
-            await client.PostAsync("offers", contenu);
-        string resultat = await LireReponseAsync(reponse);
-        Offre? offre = JsonConvert
-            .DeserializeObject<Offre>(resultat);
 
-        if (offre == null)
-            throw new Exception("L'offre créée est absente.");
-
-        return offre;
+        return await PostAsync<DemandeCreationOffre, Offre>("offers", demande);
     }
 
-    public async Task<Offre> ModifierOffreAsync(
-        string identifiantOffre, decimal prix)
+    public async Task<Offre?> ModifierOffreAsync(string identifiantOffre, decimal prix)
     {
-        DemandeModificationOffre demande =
-            new DemandeModificationOffre { Prix = prix };
-        string json = JsonConvert.SerializeObject(demande);
-        using StringContent contenu = new StringContent(
-            json, Encoding.UTF8, "application/json");
-        using HttpRequestMessage requete = new HttpRequestMessage(
-            HttpMethod.Patch, "offers/" + identifiantOffre);
-        requete.Content = contenu;
-        using HttpResponseMessage reponse =
-            await client.SendAsync(requete);
-        string resultat = await LireReponseAsync(reponse);
-        Offre? offre = JsonConvert
-            .DeserializeObject<Offre>(resultat);
-
-        if (offre == null)
-            throw new Exception("L'offre modifiée est absente.");
-
-        return offre;
+        var demande = new DemandeModificationOffre { Prix = prix };
+        return await PatchAsync<DemandeModificationOffre, Offre>($"offers/{identifiantOffre}", demande);
     }
 
     public async Task SupprimerOffreAsync(string identifiantOffre)
     {
-        using HttpResponseMessage reponse =
-            await client.DeleteAsync("offers/" + identifiantOffre);
-        await LireReponseAsync(reponse);
+        await DeleteAsync($"offers/{identifiantOffre}");
     }
 
     #endregion
