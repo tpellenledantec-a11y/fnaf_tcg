@@ -90,6 +90,17 @@ Verifier(vm.CurrentPriceText == "55,00 USD", "Ne pas coder le symbole euro en du
 vm.ChangerPeriode(TimeSpan.Zero);
 Verifier(vm.Quotes.Count == 0, "Appliquer le filtre temporel à l'historique.");
 
+// Le catalogue de la branche fusionnée utilise le même transport HTTP que les cotations.
+transport.Json = "{\"items\":[{\"id\":\"catalogue-1\",\"model\":\"Freddy\",\"rarity\":\"RARE\",\"imageUrl\":\"https://example.com/freddy.png\",\"quote\":{\"price\":42,\"currency\":\"CRD\"}}]}";
+var catalogue = await service.ObtenirCartesAsync();
+Verifier(transport.DerniereUri?.AbsolutePath == "/cards", "Le catalogue reste raccordé après la fusion du service.");
+Verifier(catalogue.Count == 1 && catalogue[0].Modele == "Freddy", "Lire le catalogue paginé au format items.");
+Verifier(catalogue[0].ImageUrl.EndsWith("freddy.png"), "Mapper l'image publique utilisée par le XAML.");
+Verifier(catalogue[0].Quote?.Price == 42m, "Conserver le cours serveur pour le catalogue.");
+transport.Json = "{\"cards\":[{\"id\":\"ancien-format\"}]}";
+catalogue = await service.ObtenirCartesAsync();
+Verifier(catalogue.Count == 1 && catalogue[0].Identifiant == "ancien-format", "Conserver le format cards de la branche catalogue.");
+
 if (args.Contains("--live"))
 {
     using var liveClient = new HttpClient();

@@ -183,6 +183,14 @@ public class ServiceApi
     {
         await DeleteAsync($"offers/{identifiantOffre}");
     }
+    public async Task<List<Carte>> ObtenirCartesAsync()
+    {
+        ReponseCatalogue? resultat = await GetAsync<ReponseCatalogue>("cards");
 
+        if (resultat == null)
+            throw new Exception("Le catalogue est absent.");
+
+        return resultat.Cartes;
+    }
     #endregion
 }

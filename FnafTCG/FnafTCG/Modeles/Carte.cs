@@ -10,6 +10,7 @@ public class Carte
     private string marque = "";
     private string modele = "";
     private string variante = "";
+    private string rarete = "";
 
     #endregion
 
@@ -46,6 +47,18 @@ public class Carte
         get { return variante; }
         set { variante = value; }
     }
+    [JsonProperty("rarity")]
+    public string Rarete
+    {
+        get { return rarete; }
+        set { rarete = value; }
+    }
+
+    [JsonProperty("imageUrl")]
+    public string ImageUrl { get; set; } = "";
+
+    [JsonProperty("quote")]
+    public Quote? Quote { get; set; }
 
     #endregion
 

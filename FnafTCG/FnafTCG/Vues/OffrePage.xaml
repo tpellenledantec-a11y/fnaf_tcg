@@ -26,7 +26,7 @@
                         Command="{Binding ModifierOffreCommand}" />
                 <Button Text="Supprimer l'offre"
                         Command="{Binding SupprimerOffreCommand}" />
-                <Button Text="page quotes test"
+                <Button Text="Afficher le cours et son historique"
                     Command="{Binding ChargerQuotesCommand}" />
             </VerticalStackLayout>
             
