@@ -3,24 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\vues\\quotepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\vues\\quotepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\services\\serviceapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\services\\serviceapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\vuesmodeles\\quotesvuemodele.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\vuesmodeles\\quotesvuemodele.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\modeles\\cartepossedee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\modeles\\cartepossedee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\modeles\\quote.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\modeles\\quote.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\modeles\\cartepossedee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\modeles\\cartepossedee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\modeles\\carte.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\modeles\\carte.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\vues\\quotepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\vues\\quotepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\vuesmodeles\\offrevuemodele.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\vuesmodeles\\offrevuemodele.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\vuesmodeles\\quotesvuemodele.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\vuesmodeles\\quotesvuemodele.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\vues\\quotepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -29,14 +37,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\vues\\offrepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\vues\\offrepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\modeles\\carte.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\modeles\\carte.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|c:\\users\\timot\\documents\\github\\fnaf_tcg\\fnaftcg\\fnaftcg\\vuesmodeles\\offrevuemodele.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A948E204-7AE0-0B0C-F0CF-2FB0FE3B532A}|FnafTCG\\FnafTCG.csproj|solutionrelative:fnaftcg\\vuesmodeles\\offrevuemodele.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -46,11 +46,102 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CartePossedee.cs",
+              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\CartePossedee.cs",
+              "RelativeDocumentMoniker": "FnafTCG\\Modeles\\CartePossedee.cs",
+              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\CartePossedee.cs",
+              "RelativeToolTip": "FnafTCG\\Modeles\\CartePossedee.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T13:59:11.894Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ServiceApi.cs",
+              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Services\\ServiceApi.cs",
+              "RelativeDocumentMoniker": "FnafTCG\\Services\\ServiceApi.cs",
+              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Services\\ServiceApi.cs",
+              "RelativeToolTip": "FnafTCG\\Services\\ServiceApi.cs",
+              "ViewState": "AgIAAJEAAAAAAAAAAAAAwKIAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-29T12:06:14.562Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "QuotesVueModele.cs",
+              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\VuesModeles\\QuotesVueModele.cs",
+              "RelativeDocumentMoniker": "FnafTCG\\VuesModeles\\QuotesVueModele.cs",
+              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\VuesModeles\\QuotesVueModele.cs",
+              "RelativeToolTip": "FnafTCG\\VuesModeles\\QuotesVueModele.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-08T16:05:50.592Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Quote.cs",
+              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\Quote.cs",
+              "RelativeDocumentMoniker": "FnafTCG\\Modeles\\Quote.cs",
+              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\Quote.cs",
+              "RelativeToolTip": "FnafTCG\\Modeles\\Quote.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T16:32:47.616Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "QuotePage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Vues\\QuotePage.xaml.cs",
+              "RelativeDocumentMoniker": "FnafTCG\\Vues\\QuotePage.xaml.cs",
+              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Vues\\QuotePage.xaml.cs",
+              "RelativeToolTip": "FnafTCG\\Vues\\QuotePage.xaml.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAzwEEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-29T14:33:42.588Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 5,
+              "Title": "OffreVueModele.cs",
+              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\VuesModeles\\OffreVueModele.cs",
+              "RelativeDocumentMoniker": "FnafTCG\\VuesModeles\\OffreVueModele.cs",
+              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\VuesModeles\\OffreVueModele.cs",
+              "RelativeToolTip": "FnafTCG\\VuesModeles\\OffreVueModele.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAA5wBoAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T17:01:03.003Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Carte.cs",
+              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\Carte.cs",
+              "RelativeDocumentMoniker": "FnafTCG\\Modeles\\Carte.cs",
+              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\Carte.cs",
+              "RelativeToolTip": "FnafTCG\\Modeles\\Carte.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAQAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T13:21:10.182Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "QuotePage.xaml",
               "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Vues\\QuotePage.xaml",
               "RelativeDocumentMoniker": "FnafTCG\\Vues\\QuotePage.xaml",
@@ -62,92 +153,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "CartePossedee.cs",
-              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\CartePossedee.cs",
-              "RelativeDocumentMoniker": "FnafTCG\\Modeles\\CartePossedee.cs",
-              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\CartePossedee.cs",
-              "RelativeToolTip": "FnafTCG\\Modeles\\CartePossedee.cs",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAqwDMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T13:59:11.894Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ServiceApi.cs",
-              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Services\\ServiceApi.cs",
-              "RelativeDocumentMoniker": "FnafTCG\\Services\\ServiceApi.cs",
-              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Services\\ServiceApi.cs",
-              "RelativeToolTip": "FnafTCG\\Services\\ServiceApi.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIIAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-29T12:06:14.562Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "QuotesVueModele.cs",
-              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\VuesModeles\\QuotesVueModele.cs",
-              "RelativeDocumentMoniker": "FnafTCG\\VuesModeles\\QuotesVueModele.cs",
-              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\VuesModeles\\QuotesVueModele.cs",
-              "RelativeToolTip": "FnafTCG\\VuesModeles\\QuotesVueModele.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAA8wEoAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-08T16:05:50.592Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Quote.cs",
-              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\Quote.cs",
-              "RelativeDocumentMoniker": "FnafTCG\\Modeles\\Quote.cs",
-              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\Quote.cs",
-              "RelativeToolTip": "FnafTCG\\Modeles\\Quote.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABMAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T16:32:47.616Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "QuotePage.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Vues\\QuotePage.xaml.cs",
-              "RelativeDocumentMoniker": "FnafTCG\\Vues\\QuotePage.xaml.cs",
-              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Vues\\QuotePage.xaml.cs*",
-              "RelativeToolTip": "FnafTCG\\Vues\\QuotePage.xaml.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-29T14:33:42.588Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 8,
-              "Title": "OffreVueModele.cs",
-              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\VuesModeles\\OffreVueModele.cs",
-              "RelativeDocumentMoniker": "FnafTCG\\VuesModeles\\OffreVueModele.cs",
-              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\VuesModeles\\OffreVueModele.cs",
-              "RelativeToolTip": "FnafTCG\\VuesModeles\\OffreVueModele.cs",
-              "ViewState": "AgIAAF8AAAAAAAAAAAAUwGwAAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T17:01:03.003Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Carte.cs",
-              "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\Carte.cs",
-              "RelativeDocumentMoniker": "FnafTCG\\Modeles\\Carte.cs",
-              "ToolTip": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Modeles\\Carte.cs",
-              "RelativeToolTip": "FnafTCG\\Modeles\\Carte.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-06T13:21:10.182Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
               "Title": "OffrePage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\timot\\Documents\\GitHub\\fnaf_tcg\\FnafTCG\\FnafTCG\\Vues\\OffrePage.xaml.cs",
               "RelativeDocumentMoniker": "FnafTCG\\Vues\\OffrePage.xaml.cs",
