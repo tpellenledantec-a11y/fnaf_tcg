@@ -3,8 +3,6 @@ build_property.MauiXamlNoWarn =
 build_property.EnableMauiXamlDiagnostics = true
 build_property.MauiXamlLineInfo = 
 build_property.Configuration = Debug
-build_property.MauiXamlHotReload = 
-build_property.EnablePreviewFeatures = 
 build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
 build_property._MvvmToolkitIsUsingWindowsRuntimePack = true
 build_property.CsWinRTComponent = 
@@ -24,7 +22,7 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = FnafTCG
-build_property.ProjectDir = D:\Mes Documents\GitHub\fnaf_tcg\FnafTCG\FnafTCG\
+build_property.ProjectDir = C:\Users\utilisateur\OneDrive\Documents\GitHub\fnaf_tcg\FnafTCG\FnafTCG\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.CsWinRTAotExportsEnabled = 
@@ -36,7 +34,7 @@ build_property.CsWinRTUseWindowsUIXamlProjections = false
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[D:/Mes Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/App.xaml]
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/App.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.App.xaml
 build_metadata.AdditionalFiles.TargetPath = App.xaml
@@ -46,7 +44,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Mes Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/AppShell.xaml]
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/AppShell.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.AppShell.xaml
 build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
@@ -56,7 +54,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Mes Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/MainPage.xaml]
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/MainPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.MainPage.xaml
 build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
@@ -66,7 +64,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Mes Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Resources/Styles/Colors.xaml]
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Resources/Styles/Colors.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.Resources.Styles.Colors.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
@@ -76,7 +74,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Mes Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Resources/Styles/Styles.xaml]
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Resources/Styles/Styles.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.Resources.Styles.Styles.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
@@ -86,7 +84,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Mes Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Vues/CartesPage.xaml]
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Vues/CartesPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.Vues.CartesPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\CartesPage.xaml
@@ -96,7 +94,27 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Mes Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Vues/ConnexionPage.xaml]
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Vues/CatalogueMarchéPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.Vues.CatalogueMarchéPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\CatalogueMarchéPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\CatalogueMarchéPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Vues/CatalogueVisiteurPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.Vues.CatalogueVisiteurPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\CatalogueVisiteurPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\CatalogueVisiteurPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Vues/ConnexionPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.Vues.ConnexionPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\ConnexionPage.xaml
@@ -106,11 +124,21 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Mes Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Vues/OffrePage.xaml]
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Vues/OffrePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.Vues.OffrePage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\OffrePage.xaml
 build_metadata.AdditionalFiles.RelativePath = Vues\OffrePage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/utilisateur/OneDrive/Documents/GitHub/fnaf_tcg/FnafTCG/FnafTCG/Vues/QuotePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = FnafTCG.Vues.QuotePage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\QuotePage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\QuotePage.xaml
 build_metadata.AdditionalFiles.Inflator = SourceGen
 build_metadata.AdditionalFiles.NoWarn = 
 build_metadata.AdditionalFiles.EnableDiagnostics = 
