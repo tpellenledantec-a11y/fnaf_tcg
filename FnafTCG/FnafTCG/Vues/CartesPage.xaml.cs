@@ -4,28 +4,30 @@ namespace FnafTCG.Vues;
 
 public partial class CartesPage : ContentPage
 {
-    #region Constructeurs
+    private readonly CartesVueModele _vueModele;
+    private bool _cartesChargees;
 
     public CartesPage()
     {
         InitializeComponent();
-        BindingContext = new CartesVueModele();
+        _vueModele = new CartesVueModele();
+        BindingContext = _vueModele;
     }
 
-    #endregion
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        if (_cartesChargees) return;
+        _cartesChargees = true;
+        await _vueModele.ChargerCartesCommand.ExecuteAsync(null);
+    }
 
     private async void OnCreateSaleClicked(object sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync(nameof(CreateSaleOfferPage));
-    }
+        => await Shell.Current.GoToAsync(nameof(CreateSaleOfferPage));
 
     private async void OnManageSaleClicked(object sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync(nameof(ManageSaleOfferPage));
-    }
+        => await Shell.Current.GoToAsync(nameof(ManageSaleOfferPage));
 
     private async void OnAutomaticOrdersClicked(object sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync(nameof(AutomaticOrdersPage));
-    }
+        => await Shell.Current.GoToAsync(nameof(AutomaticOrdersPage));
 }

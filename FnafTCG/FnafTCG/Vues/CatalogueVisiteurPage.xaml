@@ -19,14 +19,14 @@
         <Style x:Key="BoutonFiltre" TargetType="Button"><Setter Property="BackgroundColor" Value="#201B22"/><Setter Property="TextColor" Value="#F59E0B"/><Setter Property="FontSize" Value="10"/><Setter Property="CornerRadius" Value="7"/><Setter Property="Padding" Value="8,4"/></Style>
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Padding="16">
+    <Grid RowDefinitions="Auto,*" RowSpacing="12" Padding="16">
 
         <!-- En-tête -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
             <VerticalStackLayout>
                 <Label Text="FazMarket - Visiteur" FontSize="20"
                        FontAttributes="Bold" TextColor="White" />
-                <Label Text="Base de données dégradée" FontSize="11"
+                <Label Text="Catalogue de cartes FazMarket" FontSize="11"
                        TextColor="{StaticResource Gris}" />
             </VerticalStackLayout>
             <Border Grid.Column="1" VerticalOptions="Start" Padding="6,2"
@@ -39,7 +39,7 @@
 
         <!-- Recherche et filtres du catalogue (fusion de guest-catalog et catalog-search-filters) -->
         <VerticalStackLayout Grid.Row="1" Spacing="8">
-          <SearchBar Placeholder="Rechercher un animatronique..." PlaceholderColor="#77727D" TextColor="White" BackgroundColor="#171519" TextChanged="OnSearchTextChanged" />
+          <SearchBar Placeholder="Rechercher une carte..." PlaceholderColor="#77727D" TextColor="White" BackgroundColor="#171519" TextChanged="OnSearchTextChanged" />
           <HorizontalStackLayout Spacing="7">
             <Button x:Name="RarityFilterButton" Text="Toutes les raretés ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnRarityFilterClicked" />
             <Button x:Name="PriceFilterButton" Text="Prix ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnPriceFilterClicked" />
@@ -48,7 +48,7 @@
           <CollectionView ItemsSource="{Binding CatalogueFiltree}" HeightRequest="520">
             <CollectionView.Header>
                 <VerticalStackLayout Spacing="8" Margin="0,0,0,12">
-                    <Label Text="Animatronics disponibles (Visiteur)" FontSize="16"
+                    <Label Text="Cartes disponibles sur le marché" FontSize="16"
                            FontAttributes="Bold" TextColor="White" />
                     <Label Text="{Binding Message}" TextColor="{StaticResource Gris}" />
                     <ActivityIndicator IsRunning="{Binding EstOccupe}"
@@ -92,15 +92,5 @@
             </CollectionView.ItemTemplate>
           </CollectionView>
         </VerticalStackLayout>
-
-        <!-- Pagination -->
-        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
-            <Label Text="Résultats 1-2 sur 84" FontSize="11"
-                   TextColor="{StaticResource Gris}" VerticalOptions="Center" />
-            <Button Grid.Column="1" Text="Suivant &gt;" FontSize="12"
-                    TextColor="White" BackgroundColor="#1E1E24"
-                    BorderColor="{StaticResource Bordure}" BorderWidth="1"
-                    CornerRadius="6" />
-        </Grid>
     </Grid>
 </ContentPage>

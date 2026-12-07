@@ -13,6 +13,8 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(CreateConditionalOrderPage), typeof(CreateConditionalOrderPage));
         Routing.RegisterRoute(nameof(AutomaticOrdersPage), typeof(AutomaticOrdersPage));
         Routing.RegisterRoute(nameof(GiftCardPage), typeof(GiftCardPage));
+        Routing.RegisterRoute(nameof(ActivityCenterPage), typeof(ActivityCenterPage));
         Routing.RegisterRoute(nameof(ProfileSecurityPage), typeof(ProfileSecurityPage));
+        Routing.RegisterRoute(nameof(NetworkRealtimeStatesPage), typeof(NetworkRealtimeStatesPage));
     }
 }

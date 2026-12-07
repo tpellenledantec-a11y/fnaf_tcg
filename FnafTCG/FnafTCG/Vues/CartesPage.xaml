@@ -33,7 +33,7 @@
     </ContentPage.Resources>
 
     <Grid Padding="16" RowSpacing="12"
-          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto,Auto">
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto,Auto">
 
         <!-- En-tête : Mon Portefeuille -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
@@ -125,16 +125,11 @@
             </VerticalStackLayout>
         </Border>
 
-        <Button Grid.Row="3" Text="Afficher mes cartes"
-                Style="{StaticResource BoutonPrincipal}"
-                IsEnabled="{Binding EstDisponible}"
-                Command="{Binding ChargerCartesCommand}" />
-
-        <Label Grid.Row="4" Text="{Binding Message}"
+        <Label Grid.Row="3" Text="{Binding Message}"
                TextColor="{StaticResource Gris}" FontSize="12" />
 
         <!-- Titre de la liste + tri -->
-        <Grid Grid.Row="5" ColumnDefinitions="*,Auto">
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto">
             <Label Text="{Binding TotalCartes, StringFormat='Mes Cartes Possédées ({0})'}"
                    TextColor="White" FontSize="16" FontAttributes="Bold"
                    VerticalOptions="Center" />
@@ -143,7 +138,7 @@
                    VerticalOptions="Center" />
         </Grid>
 
-        <CollectionView Grid.Row="6"
+        <CollectionView Grid.Row="5"
                         ItemsSource="{Binding CartesPossedees}"
                         SelectedItem="{Binding CarteSelectionnee}"
                         SelectionMode="Single"
@@ -156,7 +151,7 @@
             </CollectionView.ItemsLayout>
 
             <CollectionView.EmptyView>
-                <Label Text="Cliquez sur Afficher mes cartes pour charger votre collection."
+                <Label Text="Votre collection est vide."
                        TextColor="{StaticResource Gris}"
                        HorizontalTextAlignment="Center" />
             </CollectionView.EmptyView>
@@ -198,12 +193,12 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button Grid.Row="7" Text="Gérer l'offre"
+        <Button Grid.Row="6" Text="Gérer l'offre"
                 Style="{StaticResource BoutonPrincipal}"
                 IsEnabled="{Binding EstDisponible}"
                 Command="{Binding GererOffreCommand}" />
 
-        <ActivityIndicator Grid.Row="8"
+        <ActivityIndicator Grid.Row="7"
                            Color="{StaticResource Orange}"
                            IsRunning="{Binding EstOccupe}"
                            IsVisible="{Binding EstOccupe}" />
