@@ -7,7 +7,7 @@
     xmlns:modeles="clr-namespace:FnafTCG.Modeles"
     xmlns:vm="clr-namespace:FnafTCG.VuesModeles"
     x:DataType="vm:QuotesVueModele"
-    Title="Fiche carte"
+    Title="Fiche animatronique"
     BackgroundColor="#0B0A0D"
     NavigationPage.HasNavigationBar="False"
     Shell.NavBarIsVisible="False"
@@ -132,7 +132,7 @@
                 SemanticProperties.Description="Retour"/>
 
             <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
-                <Label Text="FICHE CARTE" FontSize="9" CharacterSpacing="1.5"
+                <Label Text="FICHE ANIMATRONIQUE" FontSize="9" CharacterSpacing="1.5"
                        TextColor="#F59E0B" FontAttributes="Bold"/>
                 <Label Text="{Binding CartePossedee.Carte.Modele}" FontSize="18"
                        FontAttributes="Bold" TextColor="White" LineBreakMode="TailTruncation"/>

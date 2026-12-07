@@ -53,9 +53,6 @@ public partial class ConnexionVueModele : ObservableObject
         {
             await serviceApi.SeConnecterAsync(
                 Identifiant.Trim(), MotDePasse);
-
-            // Conserver le nom d'utilisateur utilisé pour afficher le bon compte.
-            await SecureStorage.SetAsync("NomCompteConnecte", Identifiant.Trim());
             MotDePasse = "";
             Application.Current!.Windows[0].Page = new AppShell();
         }

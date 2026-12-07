@@ -60,10 +60,6 @@ public class Carte
     [JsonProperty("quote")]
     public Quote? Quote { get; set; }
 
-    [JsonIgnore]
-    public string Libelle => string.Join(" · ", new[] { Marque, Modele, Variante }
-        .Where(part => !string.IsNullOrWhiteSpace(part)));
-
     #endregion
 
     #region Methodes
