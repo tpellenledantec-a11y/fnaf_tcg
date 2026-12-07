@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="FnafTCG.Vues.CardDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:modeles="clr-namespace:FnafTCG.Modeles"
+    xmlns:vm="clr-namespace:FnafTCG.VuesModeles"
+    x:DataType="vm:QuotesVueModele"
+    Title="Fiche animatronique"
+    BackgroundColor="#0B0A0D"
+    NavigationPage.HasNavigationBar="False"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="True">
+
+    <ContentPage.Resources>
+
+        <!-- Texte par défaut -->
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#FFFFFF"/>
+            <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        </Style>
+
+        <!-- Filtres -->
+        <Style x:Key="TimeFilterButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#1F2228"/>
+            <Setter Property="TextColor" Value="#9EA3B0"/>
+            <Setter Property="BorderWidth" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Margin" Value="4,0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="MinimumWidthRequest" Value="0"/>
+            <Setter Property="MinimumHeightRequest" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal"/>
+                        <VisualState x:Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter
+                                    Property="BackgroundColor"
+                                    Value="#2A2E37"/>
+                                <Setter
+                                    Property="TextColor"
+                                    Value="#FFFFFF"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Opacity" Value="0.75"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+
+        <!-- Un état actif séparé conserve sa couleur au survol -->
+        <Style
+            x:Key="ActiveTimeFilterButtonStyle"
+            TargetType="Button"
+            BasedOn="{StaticResource TimeFilterButtonStyle}">
+
+            <Setter Property="BackgroundColor" Value="#FFAE19"/>
+            <Setter Property="TextColor" Value="#121316"/>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal"/>
+                        <VisualState x:Name="PointerOver"/>
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Opacity" Value="0.75"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BackButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="TextColor" Value="#FFFFFF"/>
+            <Setter Property="BorderWidth" Value="0"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="WidthRequest" Value="32"/>
+            <Setter Property="MinimumWidthRequest" Value="32"/>
+            <Setter Property="MinimumHeightRequest" Value="44"/>
+        </Style>
+
+        <Style x:Key="NavItemStyle" TargetType="VerticalStackLayout">
+            <Setter Property="Spacing" Value="4"/>
+            <Setter Property="Padding" Value="0,4"/>
+            <Setter Property="HorizontalOptions" Value="Fill"/>
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+        </Style>
+
+        <Style x:Key="NavIconStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="TextColor" Value="#73798C"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="NavTextStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="TextColor" Value="#73798C"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid
+        Padding="16,16,16,8"
+        RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+
+        <!-- 1. En-tête -->
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="Auto,*,92"
+            ColumnSpacing="10"
+            Margin="0,0,0,18">
+
+            <Button
+                x:Name="BtnBack"
+                Text="❮"
+                Style="{StaticResource BackButtonStyle}"
+                Clicked="BtnBack_Clicked"
+                SemanticProperties.Description="Retour"/>
+
+            <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                <Label Text="FICHE ANIMATRONIQUE" FontSize="9" CharacterSpacing="1.5"
+                       TextColor="#F59E0B" FontAttributes="Bold"/>
+                <Label Text="{Binding CartePossedee.Carte.Modele}" FontSize="18"
+                       FontAttributes="Bold" TextColor="White" LineBreakMode="TailTruncation"/>
+                <Label Text="{Binding CartePossedee.Carte.Marque}" FontSize="11"
+                       TextColor="#A1A1AA"/>
+                <Label Text="{Binding CartePossedee.Carte.Rarete}" FontSize="10"
+                       TextColor="#F59E0B"/>
+            </VerticalStackLayout>
+
+            <Border Grid.Column="2" Stroke="#4B3515" StrokeShape="RoundRectangle 9"
+                    BackgroundColor="#171318" Padding="3" HeightRequest="92">
+                <Image Source="{Binding CartePossedee.Carte.ImageUrl}" Aspect="AspectFill"/>
+            </Border>
+        </Grid>
+
+        <!-- 2. Prix courant et variation -->
+        <Grid
+            Grid.Row="1"
+            ColumnDefinitions="*,Auto"
+            ColumnSpacing="8"
+            Margin="0,0,0,20">
+
+            <VerticalStackLayout Spacing="6">
+
+                <Label
+                    Text="COTATION DU MARCHÉ"
+                    FontSize="11"
+                    FontAttributes="Bold"
+                    TextColor="#73798C"/>
+
+                <Label
+                    x:Name="TxtCurrentPrice"
+                    Text="{Binding CurrentPriceText}"
+                    FontSize="32"
+                    FontAttributes="Bold"
+                    TextColor="#FFAE19"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Grid.Column="1"
+                Spacing="4"
+                HorizontalOptions="End"
+                VerticalOptions="End">
+
+                <Label
+                    x:Name="TxtPriceChange"
+                    Text="{Binding PriceChangeText}"
+                    TextColor="{Binding PriceChangeColor}"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="End"/>
+
+                <HorizontalStackLayout
+                    Spacing="0"
+                    HorizontalOptions="End">
+
+                    <Label
+                        Text=""
+                        FontSize="13"
+                        TextColor="#73798C"/>
+
+                    <Label
+                        x:Name="TxtVolume"
+                        Text="{Binding UpdatedAtText}"
+                        FontSize="13"
+                        TextColor="#A0A5B5"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- 3. Filtres -->
+        <Grid
+            Grid.Row="2"
+            ColumnDefinitions="*,*,*,*"
+            Margin="0,0,0,16">
+
+            <Button
+                x:Name="BtnFilter24h"
+                Grid.Column="0"
+                Text="24h"
+                CommandParameter="24h"
+                Style="{StaticResource ActiveTimeFilterButtonStyle}"
+                Clicked="FilterButton_Clicked"/>
+
+            <Button
+                x:Name="BtnFilter7d"
+                Grid.Column="1"
+                Text="7j"
+                CommandParameter="7d"
+                Style="{StaticResource TimeFilterButtonStyle}"
+                Clicked="FilterButton_Clicked"/>
+
+            <Button
+                x:Name="BtnFilter30d"
+                Grid.Column="2"
+                Text="30j"
+                CommandParameter="30d"
+                Style="{StaticResource TimeFilterButtonStyle}"
+                Clicked="FilterButton_Clicked"/>
+
+            <Button
+                x:Name="BtnFilter1y"
+                Grid.Column="3"
+                Text="1an"
+                CommandParameter="1y"
+                Style="{StaticResource TimeFilterButtonStyle}"
+                Clicked="FilterButton_Clicked"/>
+        </Grid>
+
+        <!-- 4. Graphique -->
+        <Border
+            Grid.Row="3"
+            HeightRequest="180"
+            Margin="0,0,0,24"
+            Padding="12"
+            BackgroundColor="#181A1F"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 12">
+
+            <Grid RowDefinitions="*,Auto" RowSpacing="8">
+
+                <GraphicsView
+                    x:Name="PriceChart"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    InputTransparent="True"/>
+
+                <Grid
+                    Grid.Row="1"
+                    ColumnDefinitions="*,*,*,*,*">
+
+                    <Label
+                        x:Name="AxisLabel0"
+                        Grid.Column="0"
+                        FontSize="10"
+                        TextColor="#555A68"
+                        HorizontalTextAlignment="Start"/>
+
+                    <Label
+                        x:Name="AxisLabel1"
+                        Grid.Column="1"
+                        FontSize="10"
+                        TextColor="#555A68"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        x:Name="AxisLabel2"
+                        Grid.Column="2"
+                        FontSize="10"
+                        TextColor="#555A68"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        x:Name="AxisLabel3"
+                        Grid.Column="3"
+                        FontSize="10"
+                        TextColor="#555A68"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        x:Name="AxisLabel4"
+                        Grid.Column="4"
+                        FontSize="10"
+                        TextColor="#555A68"
+                        HorizontalTextAlignment="End"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <VerticalStackLayout Grid.Row="4" Spacing="6" Margin="0,0,0,12">
+            <Button Text="Actualiser le cours"
+                    Command="{Binding ChargerQuotesCommand}"
+                    IsEnabled="{Binding EstDisponible}" />
+            <ActivityIndicator IsRunning="{Binding EstOccupe}"
+                               IsVisible="{Binding EstOccupe}" />
+            <Label Text="{Binding Message}" TextColor="#F87171" />
+            <Label Text="Actualisation toutes les 10 s. L'API conserve les 120 dernières cotations (environ 20 min). Le prix de vente d'une offre est indépendant du cours."
+                   FontSize="11" TextColor="#9EA3B0" />
+        </VerticalStackLayout>
+
+        <!-- 5. Historique des cotations -->
+        <Grid Grid.Row="5" RowDefinitions="Auto,*" RowSpacing="12">
+
+            <Label
+                Text="Historique des cotations"
+                FontSize="16"
+                FontAttributes="Bold"/>
+
+            <CollectionView
+                x:Name="TradeHistoryListView"
+                Grid.Row="1"
+                ItemsSource="{Binding Quotes}"
+                BackgroundColor="Transparent"
+                SelectionMode="None"
+                VerticalOptions="Fill"
+                VerticalScrollBarVisibility="Default">
+
+                <CollectionView.EmptyView>
+                    <Label
+                        Text="Aucune cotation disponible."
+                        TextColor="#73798C"
+                        Margin="0,16"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="modeles:Quote">
+
+                        <Grid
+                            Padding="0,8"
+                            ColumnDefinitions="*,Auto"
+                            ColumnSpacing="12">
+
+                            <Label
+                                Text="{Binding TimestampText}"
+                                FontSize="14"
+                                VerticalOptions="Center" />
+
+                            <Label
+                                Grid.Column="1"
+                                Text="{Binding PriceText}"
+                                TextColor="#FFFFFF"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center"
+                                HorizontalTextAlignment="End"/>
+                        </Grid>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+    </Grid>
+</ContentPage>

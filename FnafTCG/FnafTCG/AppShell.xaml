@@ -1,29 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="FnafTCG.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:vues="clr-namespace:FnafTCG.Vues"
-    Shell.BackgroundColor="#0F0F12"
-    Shell.TabBarBackgroundColor="#111115"
-    Shell.TabBarForegroundColor="#F59E0B"
-    Shell.TabBarTitleColor="#F59E0B"
-    Shell.TabBarUnselectedColor="#8A8A93">
-
-    <TabBar>
-        <ShellContent Route="Marche" Title="Marché"
-                      ContentTemplate="{DataTemplate vues:CatalogueVisiteurPage}">
-            <ShellContent.Icon>
-                <FontImageSource Glyph="🛍" Size="20" />
-            </ShellContent.Icon>
-        </ShellContent>
-
-        <ShellContent Route="Collection" Title="Collection"
-                      ContentTemplate="{DataTemplate vues:CartesPage}">
-            <ShellContent.Icon>
-                <FontImageSource Glyph="🗂" Size="20" />
-            </ShellContent.Icon>
-        </ShellContent>
-
-    </TabBar>
+<Shell x:Class="FnafTCG.AppShell" xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vues="clr-namespace:FnafTCG.Vues" Shell.BackgroundColor="#0B0A0D" Shell.ForegroundColor="#F59E0B" Shell.TitleColor="#FFFFFF" Shell.DisabledColor="#55515A" Shell.UnselectedColor="#77727D" Shell.TabBarBackgroundColor="#111015" Shell.TabBarForegroundColor="#F59E0B" Shell.TabBarTitleColor="#F59E0B" Shell.TabBarUnselectedColor="#77727D" Shell.NavBarIsVisible="False">
+ <TabBar>
+  <ShellContent Route="Marche" Title="Marché" ContentTemplate="{DataTemplate vues:CatalogueVisiteurPage}"><ShellContent.Icon><FontImageSource Glyph="⌂"/></ShellContent.Icon></ShellContent>
+  <ShellContent Route="Collection" Title="Collection" ContentTemplate="{DataTemplate vues:CartesPage}"><ShellContent.Icon><FontImageSource Glyph="▦"/></ShellContent.Icon></ShellContent>
+  <ShellContent Route="Alertes" Title="Alertes" ContentTemplate="{DataTemplate vues:ActivityCenterPage}"><ShellContent.Icon><FontImageSource Glyph="♧"/></ShellContent.Icon></ShellContent>
+  <ShellContent Route="Terminales" Title="Terminales" ContentTemplate="{DataTemplate vues:NetworkRealtimeStatesPage}"><ShellContent.Icon><FontImageSource Glyph="⌘"/></ShellContent.Icon></ShellContent>
+ </TabBar>
 </Shell>

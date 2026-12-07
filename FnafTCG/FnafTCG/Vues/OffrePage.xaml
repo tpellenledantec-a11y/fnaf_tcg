@@ -5,7 +5,7 @@
     xmlns:vm="clr-namespace:FnafTCG.VuesModeles"
     x:Class="FnafTCG.Vues.OffrePage"
     x:DataType="vm:OffreVueModele"
-    Title="Mon offre">
+    Title="Mon offre" Shell.TabBarIsVisible="True">
     <ScrollView>
         <VerticalStackLayout Padding="24" Spacing="12">
             <Label Text="{Binding CartePossedee.Carte.Marque}"

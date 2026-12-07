@@ -14,5 +14,18 @@ public partial class CartesPage : ContentPage
 
     #endregion
 
+    private async void OnCreateSaleClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(CreateSaleOfferPage));
+    }
 
+    private async void OnManageSaleClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ManageSaleOfferPage));
+    }
+
+    private async void OnAutomaticOrdersClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(AutomaticOrdersPage));
+    }
 }

@@ -7,7 +7,7 @@
     x:Class="FnafTCG.Vues.CatalogueVisiteurPage"
     x:DataType="vm:CartesVueModele"
     BackgroundColor="#0F0F12"
-    Title="Marché">
+    Title="Marché" Shell.TabBarIsVisible="True">
 
     <ContentPage.Resources>
         <Color x:Key="Fond">#111115</Color>
@@ -16,6 +16,7 @@
         <Color x:Key="Gris">#8A8A93</Color>
         <Color x:Key="Vert">#10B981</Color>
         <Color x:Key="Rouge">#EF4444</Color>
+        <Style x:Key="BoutonFiltre" TargetType="Button"><Setter Property="BackgroundColor" Value="#201B22"/><Setter Property="TextColor" Value="#F59E0B"/><Setter Property="FontSize" Value="10"/><Setter Property="CornerRadius" Value="7"/><Setter Property="Padding" Value="8,4"/></Style>
     </ContentPage.Resources>
 
     <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Padding="16">
@@ -36,8 +37,15 @@
             </Border>
         </Grid>
 
-        <!-- Catalogue -->
-        <CollectionView Grid.Row="1" ItemsSource="{Binding Catalogue}">
+        <!-- Recherche et filtres du catalogue (fusion de guest-catalog et catalog-search-filters) -->
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+          <SearchBar Placeholder="Rechercher un animatronique..." PlaceholderColor="#77727D" TextColor="White" BackgroundColor="#171519" TextChanged="OnSearchTextChanged" />
+          <HorizontalStackLayout Spacing="7">
+            <Button x:Name="RarityFilterButton" Text="Toutes les raretés ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnRarityFilterClicked" />
+            <Button x:Name="PriceFilterButton" Text="Prix ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnPriceFilterClicked" />
+            <Button x:Name="SortFilterButton" Text="Trier ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnSortFilterClicked" />
+          </HorizontalStackLayout>
+          <CollectionView ItemsSource="{Binding CatalogueFiltree}" HeightRequest="520">
             <CollectionView.Header>
                 <VerticalStackLayout Spacing="8" Margin="0,0,0,12">
                     <Label Text="Animatronics disponibles (Visiteur)" FontSize="16"
@@ -75,15 +83,15 @@
                             </Grid>
                             <Label Text="{Binding Modele}" FontAttributes="Bold"
                                    TextColor="White" Padding="10,0" />
-                            <Button Text="🔑 Connexion requise" IsEnabled="False"
-                                    FontSize="11" Margin="10,0,10,10"
-                                    BackgroundColor="#1E1E24"
-                                    TextColor="{StaticResource Gris}" />
+                            <Button Text="Voir la fiche" FontSize="11" Margin="10,0,10,10"
+                                    BackgroundColor="#F59E0B" TextColor="#100D08"
+                                    CornerRadius="7" Clicked="OnOpenCardDetailClicked" />
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-        </CollectionView>
+          </CollectionView>
+        </VerticalStackLayout>
 
         <!-- Pagination -->
         <Grid Grid.Row="2" ColumnDefinitions="*,Auto">

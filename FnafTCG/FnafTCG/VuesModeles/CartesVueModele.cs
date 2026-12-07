@@ -49,6 +49,56 @@ public partial class CartesVueModele : ObservableObject
 
     [ObservableProperty]
     private ObservableCollection<Carte> catalogue = new();
+
+    [ObservableProperty]
+    private ObservableCollection<Carte> catalogueFiltree = new();
+
+    private string rechercheCatalogue = "";
+    private string rareteCatalogue = "Toutes";
+    private bool? triPrixCroissant;
+    private bool? triNomCroissant;
+
+    public void TrierCatalogueParPrix(bool croissant)
+    {
+        triPrixCroissant = croissant;
+        triNomCroissant = null;
+        FiltrerCatalogue();
+    }
+
+    public void TrierCatalogueParNom(bool croissant)
+    {
+        triNomCroissant = croissant;
+        triPrixCroissant = null;
+        FiltrerCatalogue();
+    }
+
+    public void FiltrerCatalogue(string? recherche = null, string? rarete = null)
+    {
+        if (recherche != null) rechercheCatalogue = recherche.Trim();
+        if (rarete != null) rareteCatalogue = rarete;
+
+        IEnumerable<Carte> resultat = Catalogue;
+        if (!string.IsNullOrWhiteSpace(rechercheCatalogue))
+        {
+            resultat = resultat.Where(c =>
+                (c.Modele?.Contains(rechercheCatalogue, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                (c.Marque?.Contains(rechercheCatalogue, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                (c.Variante?.Contains(rechercheCatalogue, StringComparison.OrdinalIgnoreCase) ?? false));
+        }
+        if (rareteCatalogue != "Toutes")
+            resultat = resultat.Where(c => string.Equals(c.Rarete, rareteCatalogue, StringComparison.OrdinalIgnoreCase));
+
+        if (triPrixCroissant == true)
+            resultat = resultat.OrderBy(c => c.Quote?.Price ?? decimal.MaxValue);
+        else if (triPrixCroissant == false)
+            resultat = resultat.OrderByDescending(c => c.Quote?.Price ?? decimal.MinValue);
+        else if (triNomCroissant == true)
+            resultat = resultat.OrderBy(c => c.Modele);
+        else if (triNomCroissant == false)
+            resultat = resultat.OrderByDescending(c => c.Modele);
+
+        CatalogueFiltree = new ObservableCollection<Carte>(resultat);
+    }
     #endregion
 
     #region Proprietes
@@ -183,6 +233,7 @@ public partial class CartesVueModele : ObservableObject
         {
             List<Carte> cartes = await serviceApi.ObtenirCartesAsync();
             Catalogue = new ObservableCollection<Carte>(cartes);
+            FiltrerCatalogue();
             if (Catalogue.Count == 0)
                 Message = "Aucune carte dans le catalogue.";
         }
