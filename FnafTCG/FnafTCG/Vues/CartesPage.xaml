@@ -171,7 +171,7 @@
                         IsEnabled="{Binding EstDisponible}">
 
             <CollectionView.ItemsLayout>
-                <GridItemsLayout Orientation="Vertical" Span="2"
+                <GridItemsLayout Orientation="Vertical" Span="{OnIdiom Phone=1, Tablet=2, Desktop=2}"
                                  HorizontalItemSpacing="10"
                                  VerticalItemSpacing="10" />
             </CollectionView.ItemsLayout>

@@ -19,7 +19,7 @@
         <Style x:Key="BoutonFiltre" TargetType="Button"><Setter Property="BackgroundColor" Value="#201B22"/><Setter Property="TextColor" Value="#F59E0B"/><Setter Property="FontSize" Value="10"/><Setter Property="CornerRadius" Value="7"/><Setter Property="Padding" Value="8,4"/></Style>
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto,*" RowSpacing="12" Padding="16">
+    <Grid RowDefinitions="Auto,*" RowSpacing="12" Padding="{OnIdiom Phone=10, Tablet=14, Desktop=16}">
 
         <!-- En-tête -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
@@ -56,7 +56,7 @@
                 </VerticalStackLayout>
             </CollectionView.Header>
             <CollectionView.ItemsLayout>
-                <GridItemsLayout Orientation="Vertical" Span="2"
+                <GridItemsLayout Orientation="Vertical" Span="{OnIdiom Phone=1, Tablet=2, Desktop=3}"
                                  HorizontalItemSpacing="12" VerticalItemSpacing="12" />
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>

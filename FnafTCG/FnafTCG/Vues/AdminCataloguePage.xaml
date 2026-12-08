@@ -13,17 +13,21 @@
         <Style x:Key="Principal" TargetType="Button"><Setter Property="BackgroundColor" Value="{StaticResource Orange}"/><Setter Property="TextColor" Value="#100D08"/><Setter Property="FontAttributes" Value="Bold"/><Setter Property="CornerRadius" Value="9"/><Setter Property="HeightRequest" Value="44"/></Style>
         <Style x:Key="Secondaire" TargetType="Button"><Setter Property="BackgroundColor" Value="#201B22"/><Setter Property="TextColor" Value="{StaticResource Orange}"/><Setter Property="BorderColor" Value="{StaticResource Line}"/><Setter Property="BorderWidth" Value="1"/><Setter Property="CornerRadius" Value="9"/><Setter Property="HeightRequest" Value="42"/></Style>
     </ContentPage.Resources>
-    <Grid RowDefinitions="Auto,*,Auto" Padding="16,12" RowSpacing="10">
-        <Grid ColumnDefinitions="*,Auto">
-            <VerticalStackLayout Spacing="3"><Label Text="FAZMARKET CENTRAL · ESPACE RESTREINT" TextColor="{StaticResource Orange}" FontSize="9" CharacterSpacing="1.5"/><Label Text="Administration du catalogue" TextColor="White" FontSize="23" FontAttributes="Bold"/><Label Text="Gestion des références disponibles sur le marché" TextColor="{StaticResource Muted}" FontSize="12"/></VerticalStackLayout>
-            <Button Grid.Column="1" Text="Actualiser" Style="{StaticResource Secondaire}" Clicked="OnRefreshClicked" VerticalOptions="Center"/>
+    <Grid RowDefinitions="Auto,*,Auto" Padding="{OnIdiom Phone='12,10', Tablet='16,12', Desktop='20,16'}" RowSpacing="10">
+        <Grid ColumnDefinitions="*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+            <VerticalStackLayout Spacing="3">
+                <Label Text="FAZMARKET CENTRAL · ESPACE RESTREINT" TextColor="{StaticResource Orange}" FontSize="9" CharacterSpacing="1.5"/>
+                <Label Text="Administration du catalogue" TextColor="White" FontSize="{OnIdiom Phone=20, Tablet=22, Desktop=23}" FontAttributes="Bold"/>
+                <Label Text="Gestion des références disponibles sur le marché" TextColor="{StaticResource Muted}" FontSize="12"/>
+            </VerticalStackLayout>
+            <Button Grid.Row="1" Grid.Column="0" Text="Actualiser" Style="{StaticResource Secondaire}" Clicked="OnRefreshClicked" HorizontalOptions="Fill" VerticalOptions="Center"/>
         </Grid>
         <ScrollView Grid.Row="1"><VerticalStackLayout Spacing="14">
             <Border BackgroundColor="{StaticResource Panel}" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 12" Padding="12">
                 <VerticalStackLayout Spacing="9">
                     <Grid ColumnDefinitions="*,Auto"><Label Text="CATALOGUE COMPLET" Style="{StaticResource Section}"/><Label x:Name="NombreCartesLabel" Grid.Column="1" Text="0 carte" TextColor="{StaticResource Muted}" FontSize="10"/></Grid>
                     <Label Text="Sélectionne une référence pour charger ses informations dans le formulaire." TextColor="{StaticResource Muted}" FontSize="11"/>
-                    <CollectionView x:Name="CartesCollection" HeightRequest="270" SelectionMode="Single" SelectionChanged="OnCardSelectionChanged">
+                    <CollectionView x:Name="CartesCollection" HeightRequest="{OnIdiom Phone=210, Tablet=250, Desktop=270}" SelectionMode="Single" SelectionChanged="OnCardSelectionChanged">
                         <CollectionView.EmptyView><Label Text="Aucune carte chargée. Vérifie les droits administrateur." TextColor="{StaticResource Muted}" Padding="12"/></CollectionView.EmptyView>
                         <CollectionView.ItemTemplate><DataTemplate><Border BackgroundColor="#1B181E" Stroke="#38313D" StrokeShape="RoundRectangle 8" Padding="8" Margin="0,2"><Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="9"><Image Source="{Binding ImageUrl}" Aspect="AspectFit" HeightRequest="54" WidthRequest="48"/><VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center"><Label Text="{Binding Libelle}" TextColor="White" FontAttributes="Bold" FontSize="12"/><Label Text="{Binding Rarete}" TextColor="{StaticResource Orange}" FontSize="10"/></VerticalStackLayout><Label Grid.Column="2" Text="{Binding Prix, StringFormat='{0:N2} CRD'}" TextColor="{StaticResource Orange}" FontSize="11" VerticalOptions="Center"/></Grid></Border></DataTemplate></CollectionView.ItemTemplate>
                     </CollectionView>
@@ -33,12 +37,12 @@
             <Border BackgroundColor="{StaticResource Panel}" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 12" Padding="12">
                 <VerticalStackLayout Spacing="8">
                     <Label x:Name="FormTitle" Text="CRÉER UNE RÉFÉRENCE" Style="{StaticResource Section}"/>
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Entry x:Name="MarqueEntry" Placeholder="Marque" Style="{StaticResource Champ}"/><Entry x:Name="ModeleEntry" Grid.Column="1" Placeholder="Modèle" Style="{StaticResource Champ}"/></Grid>
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Entry x:Name="VarianteEntry" Placeholder="Variante" Style="{StaticResource Champ}"/><Entry x:Name="RareteEntry" Grid.Column="1" Placeholder="Rareté" Style="{StaticResource Champ}"/></Grid>
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Entry x:Name="AnneeEntry" Placeholder="Année" Keyboard="Numeric" Style="{StaticResource Champ}"/><Entry x:Name="CirculationEntry" Grid.Column="1" Placeholder="Circulation" Keyboard="Numeric" Style="{StaticResource Champ}"/></Grid>
+                    <Grid ColumnDefinitions="{OnIdiom Phone='*', Tablet='*,*', Desktop='*,*'}" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="7"><Entry x:Name="MarqueEntry" Placeholder="Marque" Style="{StaticResource Champ}"/><Entry x:Name="ModeleEntry" Grid.Row="{OnIdiom Phone=1, Tablet=0, Desktop=0}" Grid.Column="{OnIdiom Phone=0, Tablet=1, Desktop=1}" Placeholder="Modèle" Style="{StaticResource Champ}"/></Grid>
+                    <Grid ColumnDefinitions="{OnIdiom Phone='*', Tablet='*,*', Desktop='*,*'}" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="7"><Entry x:Name="VarianteEntry" Placeholder="Variante" Style="{StaticResource Champ}"/><Entry x:Name="RareteEntry" Grid.Row="{OnIdiom Phone=1, Tablet=0, Desktop=0}" Grid.Column="{OnIdiom Phone=0, Tablet=1, Desktop=1}" Placeholder="Rareté" Style="{StaticResource Champ}"/></Grid>
+                    <Grid ColumnDefinitions="{OnIdiom Phone='*', Tablet='*,*', Desktop='*,*'}" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="7"><Entry x:Name="AnneeEntry" Placeholder="Année" Keyboard="Numeric" Style="{StaticResource Champ}"/><Entry x:Name="CirculationEntry" Grid.Row="{OnIdiom Phone=1, Tablet=0, Desktop=0}" Grid.Column="{OnIdiom Phone=0, Tablet=1, Desktop=1}" Placeholder="Circulation" Keyboard="Numeric" Style="{StaticResource Champ}"/></Grid>
                     <Entry x:Name="ImageEntry" Placeholder="URL de l’image" Keyboard="Url" Style="{StaticResource Champ}"/>
                     <Entry x:Name="PrixEntry" Placeholder="Prix initial en CRD" Keyboard="Numeric" Style="{StaticResource Champ}"/>
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Button x:Name="EnregistrerButton" Text="Créer la carte" Style="{StaticResource Principal}" Clicked="OnSaveCardClicked"/><Button Text="Vider le formulaire" Style="{StaticResource Secondaire}" Clicked="OnClearClicked"/></Grid>
+                    <Grid ColumnDefinitions="{OnIdiom Phone='*', Tablet='*,*', Desktop='*,*'}" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="7"><Button x:Name="EnregistrerButton" Text="Créer la carte" Style="{StaticResource Principal}" Clicked="OnSaveCardClicked"/><Button Grid.Row="{OnIdiom Phone=1, Tablet=0, Desktop=0}" Grid.Column="{OnIdiom Phone=0, Tablet=1, Desktop=1}" Text="Vider le formulaire" Style="{StaticResource Secondaire}" Clicked="OnClearClicked"/></Grid>
                     <Label Text="Pour modifier une carte, sélectionne-la dans le catalogue puis enregistre les changements." TextColor="{StaticResource Muted}" FontSize="10"/>
                 </VerticalStackLayout>
             </Border>
