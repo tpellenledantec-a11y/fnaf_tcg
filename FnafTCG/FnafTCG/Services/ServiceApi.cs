@@ -154,7 +154,7 @@ public class ServiceApi
     {
         // Le portefeuille ne contient pas de quote : charger l'historique de la carte.
         ReponseQuotes? reponse = await GetAsync<ReponseQuotes>(
-            $"cards/{identifiantCarte}/quotes?limite=120");
+            $"cards/{identifiantCarte}/quotes?limit=120");
         return reponse?.Items ?? throw new Exception("Les cotations sont absentes.");
     }
 

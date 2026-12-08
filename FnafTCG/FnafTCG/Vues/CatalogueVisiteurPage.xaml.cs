@@ -19,7 +19,7 @@ public partial class CatalogueVisiteurPage : ContentPage
     private async void OnRarityFilterClicked(object sender, EventArgs e)
     {
         string? choix = await DisplayActionSheet("Filtrer par rareté", "Annuler", null,
-            "Toutes", "COMMON", "RARE", "EPIC", "LEGENDARY");
+            "Toutes", "Commune", "Rare", "Épique", "Légendaire", "Secret");
         if (string.IsNullOrWhiteSpace(choix) || choix == "Annuler") return;
         ((CartesVueModele)BindingContext).FiltrerCatalogue(rarete: choix);
         RarityFilterButton.Text = choix == "Toutes" ? "Toutes les raretés ▾" : choix + " ▾";
