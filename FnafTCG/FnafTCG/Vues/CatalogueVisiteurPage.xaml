@@ -72,7 +72,7 @@
                                     <Label.FormattedText>
                                         <FormattedString>
                                             <Span Text="#" />
-                                            <Span Text="{Binding Identifiant}" />
+                                            <Span Text="{Binding Modele}" />
                                             <Span Text=" • " />
                                             <Span Text="{Binding Rarete}" />
                                         </FormattedString>
@@ -81,7 +81,7 @@
                                 <Label Grid.Column="1" FontSize="11" TextColor="White"
                                        Text="{Binding Quote.PriceText}" />
                             </Grid>
-                            <Label Text="{Binding Modele}" FontAttributes="Bold"
+                            <Label Text="{Binding Libelle}" FontAttributes="Bold"
                                    TextColor="White" Padding="10,0" />
                             <Button Text="Voir la fiche" FontSize="11" Margin="10,0,10,10"
                                     BackgroundColor="#F59E0B" TextColor="#100D08"

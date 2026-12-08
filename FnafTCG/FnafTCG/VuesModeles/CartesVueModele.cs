@@ -30,6 +30,10 @@ public partial class CartesVueModele : ObservableObject
 
     [ObservableProperty]
 
+    private int nbSecrete;
+
+    [ObservableProperty]
+
     private int nbLegendaire;
 
     [ObservableProperty]
@@ -122,6 +126,7 @@ public partial class CartesVueModele : ObservableObject
             CarteSelectionnee = null;
             CartesPossedees =
                 await serviceApi.RecupererCartesPossedeesAsync();
+            NbSecrete = CompterSecrete();
             NbLegendaire = CompterLedandaire();
             NbEpic = CompterEpic();
             NbRare = CompterRare();
@@ -178,6 +183,18 @@ public partial class CartesVueModele : ObservableObject
         };
     }
 
+    private int CompterSecrete()
+    {
+        int total = 0;
+        foreach (CartePossedee cartePossedee in CartesPossedees)
+        {
+            string? rarete = cartePossedee.Carte.Rarete?.ToUpper();
+            if (rarete == "SECRET")
+                total++;
+        }
+        return total;
+    }
+
     private int CompterEpic()
     {
         int total = 0;
@@ -217,7 +234,7 @@ public partial class CartesVueModele : ObservableObject
         foreach (CartePossedee cartePossedee in CartesPossedees)
         {
             string? rarete = cartePossedee.Carte.Rarete?.ToUpper();
-            if (rarete == "COMMON")
+            if (rarete == "COMMUNE")
                 total++;
         }
         return total;
