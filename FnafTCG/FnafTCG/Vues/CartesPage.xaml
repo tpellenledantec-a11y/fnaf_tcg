@@ -193,10 +193,10 @@
                                    FontSize="13"
                                    TextTransform="Uppercase"
                                    TextColor="{Binding Carte.Rarete, Converter={StaticResource RareteCouleur}}"/>
-                            <Label Text="{Binding Carte.Marque}"
+                            <Label Text="{Binding Carte.Libelle}"
                                    FontSize="11" FontAttributes="Bold"
                                    TextColor="{StaticResource Orange}" />
-                            <Label Text="{Binding Carte.Modele}"
+                            <Label Text="{Binding Carte.Marque}"
                                    FontSize="14" FontAttributes="Bold"
                                    TextColor="White"
                                    LineBreakMode="TailTruncation" />

@@ -201,6 +201,7 @@ public partial class CartesVueModele : ObservableObject
         foreach (CartePossedee cartePossedee in CartesPossedees)
         {
             string? rarete = cartePossedee.Carte.Rarete?.ToUpper();
+            
             if (rarete == "EPIC")
                 total++;
         }
