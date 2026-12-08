@@ -136,7 +136,7 @@
                        TextColor="#F59E0B" FontAttributes="Bold"/>
                 <Label Text="{Binding CartePossedee.Carte.Modele}" FontSize="18"
                        FontAttributes="Bold" TextColor="White" LineBreakMode="TailTruncation"/>
-                <Label Text="{Binding CartePossedee.Carte.Marque}" FontSize="11"
+                <Label Text="{Binding CartePossedee.Carte.Nom}" FontSize="11"
                        TextColor="#A1A1AA"/>
                 <Label Text="{Binding CartePossedee.Carte.Rarete}" FontSize="10"
                        TextColor="#F59E0B"/>

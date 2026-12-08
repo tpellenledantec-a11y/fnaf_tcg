@@ -16,6 +16,12 @@ void Verifier(bool condition, string message)
 }
 
 string carteId = "a8018e69-febc-49bb-8d5b-d506759ecb05";
+var personnage = JsonConvert.DeserializeObject<Carte>("""{"name":"Lolbit","brand":"Ancien nom","model":"Sister Location","variant":"Funtime","rarity":"Secret"}""")!;
+Verifier(personnage.Nom == "Lolbit", "Le champ name est prioritaire sur l'ancien brand.");
+Verifier(personnage.Rarete == "Secret", "La cinquième rareté est conservée.");
+Verifier(!JsonConvert.SerializeObject(personnage).Contains("\"year\""), "L'année est absente du contrat mobile.");
+var creation = JsonConvert.SerializeObject(new DemandeAdminCarte { Nom = "Freddy Fazbear", Rarete = "Commune" });
+Verifier(creation.Contains("\"name\"") && !creation.Contains("\"brand\"") && !creation.Contains("\"year\""), "L'administration envoie name et aucune année.");
 string autreCarteId = "82ac05e0-116d-4296-a824-d1fd18a7fe23";
 DateTimeOffset maintenant = DateTimeOffset.UtcNow;
 string Reponse(decimal prix, long version = 249) => JsonConvert.SerializeObject(new

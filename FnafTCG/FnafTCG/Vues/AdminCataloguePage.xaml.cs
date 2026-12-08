@@ -49,7 +49,7 @@ public partial class AdminCataloguePage : ContentPage
         {
             _cartes.Clear();
             var cartes = await ServiceApi.Instance.RecupererToutesLesCartesAdminAsync();
-            foreach (var carte in cartes.OrderBy(c => c.Marque).ThenBy(c => c.Modele)) _cartes.Add(carte);
+            foreach (var carte in cartes.OrderBy(c => c.Nom).ThenBy(c => c.Modele)) _cartes.Add(carte);
             NombreCartesLabel.Text = _cartes.Count == 1 ? "1 carte" : $"{_cartes.Count} cartes";
             MessageLabel.Text = "Catalogue administrateur actualisé.";
         }
@@ -66,11 +66,10 @@ public partial class AdminCataloguePage : ContentPage
     {
         _selection = e.CurrentSelection.FirstOrDefault() as Carte;
         if (_selection == null) return;
-        MarqueEntry.Text = _selection.Marque;
+        NomEntry.Text = _selection.Nom;
         ModeleEntry.Text = _selection.Modele;
         VarianteEntry.Text = _selection.Variante;
         RareteEntry.Text = _selection.Rarete;
-        AnneeEntry.Text = _selection.Annee.ToString(CultureInfo.InvariantCulture);
         CirculationEntry.Text = _selection.Circulation.ToString(CultureInfo.InvariantCulture);
         ImageEntry.Text = _selection.ImageUrl;
         PrixEntry.Text = _selection.Prix.ToString(CultureInfo.InvariantCulture);
@@ -81,16 +80,15 @@ public partial class AdminCataloguePage : ContentPage
 
     private DemandeAdminCarte LireFormulaire()
     {
-        if (string.IsNullOrWhiteSpace(MarqueEntry.Text) || string.IsNullOrWhiteSpace(ModeleEntry.Text) ||
+        if (string.IsNullOrWhiteSpace(NomEntry.Text) || string.IsNullOrWhiteSpace(ModeleEntry.Text) ||
             string.IsNullOrWhiteSpace(VarianteEntry.Text) || string.IsNullOrWhiteSpace(RareteEntry.Text) ||
             string.IsNullOrWhiteSpace(ImageEntry.Text))
-            throw new Exception("Complète la marque, le modèle, la variante, la rareté et l’image.");
-        if (!int.TryParse(AnneeEntry.Text, out int annee) || annee <= 0) throw new Exception("L’année doit être valide.");
+            throw new Exception("Complète la nom, le modèle, la variante, la rareté et l’image.");
         if (!int.TryParse(CirculationEntry.Text, out int circulation) || circulation < 0) throw new Exception("La circulation doit être un entier positif ou nul.");
         string prixTexte = (PrixEntry.Text ?? "").Trim().Replace(',', '.');
         if (!decimal.TryParse(prixTexte, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal prix) || prix <= 0) throw new Exception("Le prix doit être supérieur à zéro.");
         if (!Uri.TryCreate(ImageEntry.Text.Trim(), UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps)) throw new Exception("L’image doit être une URL HTTP ou HTTPS.");
-        return new DemandeAdminCarte { Marque = MarqueEntry.Text.Trim(), Modele = ModeleEntry.Text.Trim(), Variante = VarianteEntry.Text.Trim(), Annee = annee, Rarete = RareteEntry.Text.Trim(), Circulation = circulation, ImageUrl = uri.ToString(), Prix = prix, Devise = "CRD" };
+        return new DemandeAdminCarte { Nom = NomEntry.Text.Trim(), Modele = ModeleEntry.Text.Trim(), Variante = VarianteEntry.Text.Trim(), Rarete = RareteEntry.Text.Trim(), Circulation = circulation, ImageUrl = uri.ToString(), Prix = prix, Devise = "CRD" };
     }
 
     private async void OnSaveCardClicked(object sender, EventArgs e)
@@ -120,7 +118,7 @@ public partial class AdminCataloguePage : ContentPage
     {
         _cartes.Clear();
         var cartes = await ServiceApi.Instance.RecupererToutesLesCartesAdminAsync();
-        foreach (var carte in cartes.OrderBy(c => c.Marque).ThenBy(c => c.Modele)) _cartes.Add(carte);
+        foreach (var carte in cartes.OrderBy(c => c.Nom).ThenBy(c => c.Modele)) _cartes.Add(carte);
         NombreCartesLabel.Text = _cartes.Count == 1 ? "1 carte" : $"{_cartes.Count} cartes";
     }
 
@@ -151,7 +149,7 @@ public partial class AdminCataloguePage : ContentPage
     {
         _selection = null;
         CartesCollection.SelectedItem = null;
-        MarqueEntry.Text = ModeleEntry.Text = VarianteEntry.Text = RareteEntry.Text = AnneeEntry.Text = CirculationEntry.Text = ImageEntry.Text = PrixEntry.Text = string.Empty;
+        NomEntry.Text = ModeleEntry.Text = VarianteEntry.Text = RareteEntry.Text = CirculationEntry.Text = ImageEntry.Text = PrixEntry.Text = string.Empty;
         FormTitle.Text = "CRÉER UNE RÉFÉRENCE";
         EnregistrerButton.Text = "Créer la carte";
     }

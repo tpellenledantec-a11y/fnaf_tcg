@@ -1,0 +1,163 @@
+[
+  {
+    "name": "Freddy Fazbear",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 190176
+  },
+  {
+    "name": "Bonnie",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 160138
+  },
+  {
+    "name": "Chica",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 167867
+  },
+  {
+    "name": "Foxy",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 181664
+  },
+  {
+    "name": "Toy Freddy",
+    "ok": true,
+    "mime": "image/png",
+    "bytes": 3201723
+  },
+  {
+    "name": "Toy Bonnie",
+    "ok": true,
+    "mime": "image/png",
+    "bytes": 2412974
+  },
+  {
+    "name": "Toy Chica",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 150819
+  },
+  {
+    "name": "Mangle",
+    "ok": true,
+    "mime": "image/png",
+    "bytes": 2913394
+  },
+  {
+    "name": "Withered Bonnie",
+    "ok": true,
+    "mime": "image/png",
+    "bytes": 3709611
+  },
+  {
+    "name": "The Puppet (Marionette)",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 126088
+  },
+  {
+    "name": "Springtrap",
+    "ok": true,
+    "mime": "image/png",
+    "bytes": 4418511
+  },
+  {
+    "name": "Phantom Freddy",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 139914
+  },
+  {
+    "name": "Nightmare Fredbear",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 91037
+  },
+  {
+    "name": "Plushtrap",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 59059
+  },
+  {
+    "name": "Circus Baby",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 108149
+  },
+  {
+    "name": "Funtime Foxy",
+    "ok": true,
+    "mime": "image/png",
+    "bytes": 160662
+  },
+  {
+    "name": "Ennard",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 59237
+  },
+  {
+    "name": "Lefty",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 55224
+  },
+  {
+    "name": "Glamrock Freddy",
+    "ok": true,
+    "mime": "image/webp",
+    "bytes": 7130
+  },
+  {
+    "name": "Roxanne Wolf",
+    "ok": true,
+    "mime": "image/webp",
+    "bytes": 9558
+  },
+  {
+    "name": "Montgomery Gator",
+    "ok": true,
+    "mime": "image/webp",
+    "bytes": 8518
+  },
+  {
+    "name": "Sun / Moon (Daycare Attendant)",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 94202
+  },
+  {
+    "name": "Golden Freddy",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 205150
+  },
+  {
+    "name": "RWQFSFASXC (Shadow Bonnie)",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 36653
+  },
+  {
+    "name": "Shadow Freddy",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 47914
+  },
+  {
+    "name": "Lolbit",
+    "ok": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "XOR (Shadow Dee Dee)",
+    "ok": true,
+    "mime": "image/jpeg",
+    "bytes": 58163
+  }
+]

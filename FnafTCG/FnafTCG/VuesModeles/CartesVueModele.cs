@@ -36,6 +36,9 @@ public partial class CartesVueModele : ObservableObject
     private int nbEpic;
 
     [ObservableProperty]
+    private int nbSecret;
+
+    [ObservableProperty]
     private int nbRare;
 
     [ObservableProperty]
@@ -82,7 +85,7 @@ public partial class CartesVueModele : ObservableObject
         {
             resultat = resultat.Where(c =>
                 (c.Modele?.Contains(rechercheCatalogue, StringComparison.OrdinalIgnoreCase) ?? false) ||
-                (c.Marque?.Contains(rechercheCatalogue, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                (c.Nom?.Contains(rechercheCatalogue, StringComparison.OrdinalIgnoreCase) ?? false) ||
                 (c.Variante?.Contains(rechercheCatalogue, StringComparison.OrdinalIgnoreCase) ?? false));
         }
         if (rareteCatalogue != "Toutes")
@@ -124,6 +127,7 @@ public partial class CartesVueModele : ObservableObject
                 await serviceApi.RecupererCartesPossedeesAsync();
             NbLegendaire = CompterLedandaire();
             NbEpic = CompterEpic();
+            NbSecret = CartesPossedees.Count(c => string.Equals(c.Carte.Rarete, "Secret", StringComparison.OrdinalIgnoreCase));
             NbRare = CompterRare();
             NbCommun = CompterCommun();
             ValeurTotale = CartesPossedees.Sum(c => c.ValeurActuelle);
@@ -171,9 +175,10 @@ public partial class CartesVueModele : ObservableObject
     {
         return rarete?.ToUpper() switch
         {
+            "SECRET" => Color.FromArgb("#FF5C9D"),
             "RARE" => Color.FromArgb("#3B82F6"),
-            "EPIC" => Color.FromArgb("#9B59F6"),
-            "LEGENDARY" => Color.FromArgb("#FFD700"),
+            "ÉPIQUE" or "EPIC" => Color.FromArgb("#9B59F6"),
+            "LÉGENDAIRE" or "LEGENDARY" => Color.FromArgb("#FFD700"),
             _ => Color.FromArgb("#8A8A93")
         };
     }
@@ -184,7 +189,7 @@ public partial class CartesVueModele : ObservableObject
         foreach (CartePossedee cartePossedee in CartesPossedees)
         {
             string? rarete = cartePossedee.Carte.Rarete?.ToUpper();
-            if (rarete == "EPIC")
+            if (rarete is "EPIC" or "ÉPIQUE")
                 total++;
         }
         return total;
@@ -195,7 +200,7 @@ public partial class CartesVueModele : ObservableObject
         foreach (CartePossedee cartePossedee in CartesPossedees)
         {
             string? rarete = cartePossedee.Carte.Rarete?.ToUpper();
-            if (rarete == "LEGENDARY")
+            if (rarete is "LEGENDARY" or "LÉGENDAIRE")
                 total++;
         }
         return total;
@@ -217,7 +222,7 @@ public partial class CartesVueModele : ObservableObject
         foreach (CartePossedee cartePossedee in CartesPossedees)
         {
             string? rarete = cartePossedee.Carte.Rarete?.ToUpper();
-            if (rarete == "COMMON")
+            if (rarete is "COMMON" or "COMMUNE")
                 total++;
         }
         return total;

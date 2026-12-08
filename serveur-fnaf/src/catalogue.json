@@ -1,0 +1,191 @@
+[
+  {
+    "name": "Freddy Fazbear",
+    "model": "FNAF 1",
+    "variant": "Classique",
+    "rarity": "Commune",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/freddy-fazbear.jpg"
+  },
+  {
+    "name": "Bonnie",
+    "model": "FNAF 1",
+    "variant": "Classique",
+    "rarity": "Commune",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/bonnie.jpg"
+  },
+  {
+    "name": "Chica",
+    "model": "FNAF 1",
+    "variant": "Classique",
+    "rarity": "Commune",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/chica.jpg"
+  },
+  {
+    "name": "Foxy",
+    "model": "FNAF 1",
+    "variant": "Classique",
+    "rarity": "Rare",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/foxy.jpg"
+  },
+  {
+    "name": "Toy Freddy",
+    "model": "FNAF 2",
+    "variant": "Toy",
+    "rarity": "Commune",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/toy-freddy.png"
+  },
+  {
+    "name": "Toy Bonnie",
+    "model": "FNAF 2",
+    "variant": "Toy",
+    "rarity": "Rare",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/toy-bonnie.png"
+  },
+  {
+    "name": "Toy Chica",
+    "model": "FNAF 2",
+    "variant": "Toy",
+    "rarity": "Rare",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/toy-chica.jpg"
+  },
+  {
+    "name": "Mangle",
+    "model": "FNAF 2",
+    "variant": "Toy",
+    "rarity": "Épique",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/mangle.png"
+  },
+  {
+    "name": "Withered Bonnie",
+    "model": "FNAF 2",
+    "variant": "Withered",
+    "rarity": "Épique",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/withered-bonnie.png"
+  },
+  {
+    "name": "The Puppet (Marionette)",
+    "model": "FNAF 2",
+    "variant": "Classique",
+    "rarity": "Légendaire",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/the-puppet-marionette.jpg"
+  },
+  {
+    "name": "Springtrap",
+    "model": "FNAF 3",
+    "variant": "Springlock",
+    "rarity": "Légendaire",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/springtrap.png"
+  },
+  {
+    "name": "Phantom Freddy",
+    "model": "FNAF 3",
+    "variant": "Phantom",
+    "rarity": "Rare",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/phantom-freddy.jpg"
+  },
+  {
+    "name": "Nightmare Fredbear",
+    "model": "FNAF 4",
+    "variant": "Nightmare",
+    "rarity": "Légendaire",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/nightmare-fredbear.jpg"
+  },
+  {
+    "name": "Plushtrap",
+    "model": "FNAF 4",
+    "variant": "Plush",
+    "rarity": "Rare",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/plushtrap.jpg"
+  },
+  {
+    "name": "Circus Baby",
+    "model": "Sister Location",
+    "variant": "Funtime",
+    "rarity": "Légendaire",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/circus-baby.jpg"
+  },
+  {
+    "name": "Funtime Foxy",
+    "model": "Sister Location",
+    "variant": "Funtime",
+    "rarity": "Épique",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/funtime-foxy.png"
+  },
+  {
+    "name": "Ennard",
+    "model": "Sister Location",
+    "variant": "Amalgamation",
+    "rarity": "Légendaire",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/ennard.jpg"
+  },
+  {
+    "name": "Lefty",
+    "model": "Freddy Fazbear's Pizzeria Simulator",
+    "variant": "Rockstar",
+    "rarity": "Épique",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/lefty.jpg"
+  },
+  {
+    "name": "Glamrock Freddy",
+    "model": "Security Breach",
+    "variant": "Glamrock",
+    "rarity": "Épique",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/glamrock-freddy.webp"
+  },
+  {
+    "name": "Roxanne Wolf",
+    "model": "Security Breach",
+    "variant": "Glamrock",
+    "rarity": "Épique",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/roxanne-wolf.webp"
+  },
+  {
+    "name": "Montgomery Gator",
+    "model": "Security Breach",
+    "variant": "Glamrock",
+    "rarity": "Épique",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/montgomery-gator.webp"
+  },
+  {
+    "name": "Sun / Moon (Daycare Attendant)",
+    "model": "Security Breach",
+    "variant": "Daycare",
+    "rarity": "Légendaire",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/sun-moon-daycare-attendant.jpg"
+  },
+  {
+    "name": "Golden Freddy",
+    "model": "FNAF 1",
+    "variant": "Hallucination",
+    "rarity": "Secret",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/golden-freddy.jpg"
+  },
+  {
+    "name": "RWQFSFASXC (Shadow Bonnie)",
+    "model": "FNAF 2",
+    "variant": "Shadow",
+    "rarity": "Secret",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/rwqfsfasxc-shadow-bonnie.jpg"
+  },
+  {
+    "name": "Shadow Freddy",
+    "model": "FNAF 2",
+    "variant": "Shadow",
+    "rarity": "Secret",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/shadow-freddy.jpg"
+  },
+  {
+    "name": "Lolbit",
+    "model": "Sister Location",
+    "variant": "Funtime",
+    "rarity": "Secret",
+    "imageUrl": "https://static.wikia.nocookie.net/freddy-fazbears-pizzeria-simulator/images/d/d3/Lolbit.png/revision/latest?cb=20180629071236"
+  },
+  {
+    "name": "XOR (Shadow Dee Dee)",
+    "model": "Ultimate Custom Night",
+    "variant": "Shadow",
+    "rarity": "Secret",
+    "imageUrl": "https://api-cartes-g3.fldsio.com/images/cards/xor-shadow-dee-dee.jpg"
+  }
+]

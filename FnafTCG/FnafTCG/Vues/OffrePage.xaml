@@ -72,7 +72,7 @@
             <Border Style="{StaticResource StylePanneau}">
                 <VerticalStackLayout Spacing="9">
                     <Label Text="CARTE SÉLECTIONNÉE" Style="{StaticResource TitreSection}" />
-                    <Label Text="{Binding CartePossedee.Carte.Marque}" TextColor="White" FontSize="21" FontAttributes="Bold" />
+                    <Label Text="{Binding CartePossedee.Carte.Nom}" TextColor="White" FontSize="21" FontAttributes="Bold" />
                     <Label Text="{Binding CartePossedee.Carte.Modele}" TextColor="{StaticResource TexteSecondaire}" FontSize="15" />
                     <Label Text="{Binding OffreCourante.Prix, StringFormat='Prix enregistré : {0:F2} CRD'}" TextColor="{StaticResource Orange}" FontAttributes="Bold" />
                     <BoxView HeightRequest="1" Color="{StaticResource Bordure}" />

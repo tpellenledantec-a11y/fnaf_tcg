@@ -33,9 +33,9 @@
             <Border BackgroundColor="{StaticResource Panel}" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 12" Padding="12">
                 <VerticalStackLayout Spacing="8">
                     <Label x:Name="FormTitle" Text="CRÉER UNE RÉFÉRENCE" Style="{StaticResource Section}"/>
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Entry x:Name="MarqueEntry" Placeholder="Marque" Style="{StaticResource Champ}"/><Entry x:Name="ModeleEntry" Grid.Column="1" Placeholder="Modèle" Style="{StaticResource Champ}"/></Grid>
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Entry x:Name="VarianteEntry" Placeholder="Variante" Style="{StaticResource Champ}"/><Entry x:Name="RareteEntry" Grid.Column="1" Placeholder="Rareté" Style="{StaticResource Champ}"/></Grid>
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Entry x:Name="AnneeEntry" Placeholder="Année" Keyboard="Numeric" Style="{StaticResource Champ}"/><Entry x:Name="CirculationEntry" Grid.Column="1" Placeholder="Circulation" Keyboard="Numeric" Style="{StaticResource Champ}"/></Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Entry x:Name="NomEntry" Placeholder="Nom" Style="{StaticResource Champ}"/><Entry x:Name="ModeleEntry" Grid.Column="1" Placeholder="Jeu / épisode" Style="{StaticResource Champ}"/></Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Entry x:Name="VarianteEntry" Placeholder="Apparence" Style="{StaticResource Champ}"/><Entry x:Name="RareteEntry" Grid.Column="1" Placeholder="Rareté" Style="{StaticResource Champ}"/></Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Entry x:Name="CirculationEntry" Grid.Column="1" Placeholder="Circulation" Keyboard="Numeric" Style="{StaticResource Champ}"/></Grid>
                     <Entry x:Name="ImageEntry" Placeholder="URL de l’image" Keyboard="Url" Style="{StaticResource Champ}"/>
                     <Entry x:Name="PrixEntry" Placeholder="Prix initial en CRD" Keyboard="Numeric" Style="{StaticResource Champ}"/>
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Button x:Name="EnregistrerButton" Text="Créer la carte" Style="{StaticResource Principal}" Clicked="OnSaveCardClicked"/><Button Text="Vider le formulaire" Style="{StaticResource Secondaire}" Clicked="OnClearClicked"/></Grid>

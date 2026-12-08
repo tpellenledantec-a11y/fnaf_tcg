@@ -7,7 +7,7 @@ public class Carte
     #region Attributs
 
     private string identifiant = "";
-    private string marque = "";
+    private string nom = "";
     private string modele = "";
     private string variante = "";
     private string rarete = "";
@@ -27,12 +27,15 @@ public class Carte
         set { identifiant = value; }
     }
 
-    [JsonProperty("brand")]
-    public string Marque
+    [JsonProperty("name")]
+    public string Nom
     {
-        get { return marque; }
-        set { marque = value; }
+        get { return nom; }
+        set { nom = value; }
     }
+
+    [JsonProperty("brand")]
+    private string? AncienNom { set { if (string.IsNullOrEmpty(nom)) nom = value ?? ""; } }
 
     [JsonProperty("model")]
     public string Modele
@@ -57,9 +60,6 @@ public class Carte
     [JsonProperty("imageUrl")]
     public string ImageUrl { get; set; } = "";
 
-    [JsonProperty("year")]
-    public int Annee { get; set; }
-
     [JsonProperty("circulation")]
     public int Circulation { get; set; }
 
@@ -73,7 +73,7 @@ public class Carte
     public Quote? Quote { get; set; }
 
     [JsonIgnore]
-    public string Libelle => string.Join(" · ", new[] { Marque, Modele, Variante }
+    public string Libelle => string.Join(" · ", new[] { Nom, Modele, Variante }
         .Where(part => !string.IsNullOrWhiteSpace(part)));
 
     #endregion
