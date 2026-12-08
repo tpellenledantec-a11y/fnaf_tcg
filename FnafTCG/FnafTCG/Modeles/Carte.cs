@@ -57,8 +57,24 @@ public class Carte
     [JsonProperty("imageUrl")]
     public string ImageUrl { get; set; } = "";
 
+    [JsonProperty("year")]
+    public int Annee { get; set; }
+
+    [JsonProperty("circulation")]
+    public int Circulation { get; set; }
+
+    [JsonProperty("price")]
+    public decimal Prix { get; set; }
+
+    [JsonProperty("currency")]
+    public string Devise { get; set; } = "CRD";
+
     [JsonProperty("quote")]
     public Quote? Quote { get; set; }
+
+    [JsonIgnore]
+    public string Libelle => string.Join(" · ", new[] { Marque, Modele, Variante }
+        .Where(part => !string.IsNullOrWhiteSpace(part)));
 
     #endregion
 

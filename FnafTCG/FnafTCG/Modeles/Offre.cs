@@ -47,6 +47,12 @@ public class Offre
         set { statut = value; }
     }
 
+    [JsonProperty("sellerUsername")]
+    public string Vendeur { get; set; } = "";
+
+    [JsonIgnore]
+    public string LibelleAffichage => $"{Prix:N2} CRD · {(string.IsNullOrWhiteSpace(Vendeur) ? "Vendeur" : Vendeur)} · {Statut}";
+
     #endregion
 
     #region Methodes

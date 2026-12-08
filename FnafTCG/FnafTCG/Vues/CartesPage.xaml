@@ -33,7 +33,7 @@
     </ContentPage.Resources>
 
     <Grid Padding="16" RowSpacing="12"
-          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto,Auto">
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto,Auto,Auto">
 
         <!-- En-tête : Mon Portefeuille -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
@@ -105,6 +105,51 @@
             </VerticalStackLayout>
         </Border>
 
+        <Border Grid.Row="2" BackgroundColor="#151318" Stroke="#302B32"
+                StrokeShape="RoundRectangle 12" Padding="12">
+            <VerticalStackLayout Spacing="7">
+                <Label Text="PERFORMANCE GLOBALE · ANALYSE UNIFIÉE" FontSize="10"
+                       TextColor="{StaticResource Orange}" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*,*">
+                    <VerticalStackLayout>
+                        <Label Text="Valeur estimée" FontSize="10" TextColor="{StaticResource Gris}"/>
+                        <Label Text="{Binding ValeurTotale, StringFormat='{0:N2} €'}" TextColor="White" FontSize="17" FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="Cartes possédées" FontSize="10" TextColor="{StaticResource Gris}"/>
+                        <Label Text="{Binding TotalCartes}" TextColor="{StaticResource Orange}" FontSize="17" FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                </Grid>
+                <Label Text="Tendance indicative · les données réelles seront alimentées par les cotations." FontSize="10" TextColor="{StaticResource Gris}"/>
+                <HorizontalStackLayout Spacing="7">
+                    <Button Text="Créer une vente" FontSize="10" BackgroundColor="#F59E0B" TextColor="#100D08" Clicked="OnCreateSaleClicked"/>
+                    <Button Text="Gérer mes offres" FontSize="10" BackgroundColor="#201B22" TextColor="#F59E0B" Clicked="OnManageSaleClicked"/>
+                    <Button Text="Ordres auto" FontSize="10" BackgroundColor="#201B22" TextColor="#F59E0B" Clicked="OnAutomaticOrdersClicked"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Accès administrateur séparé, mis en évidence et invisible pour les autres comptes -->
+        <Border x:Name="AdminPanel" Grid.Row="3" IsVisible="False"
+                BackgroundColor="#24170D" Stroke="{StaticResource Orange}"
+                StrokeThickness="2" StrokeShape="RoundRectangle 14" Padding="14">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                    <Label Text="ESPACE ADMINISTRATEUR" FontSize="11"
+                           CharacterSpacing="1.2" FontAttributes="Bold"
+                           TextColor="{StaticResource Orange}" />
+                    <Label Text="Gestion du catalogue de cartes" FontSize="13"
+                           FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Créer, modifier ou retirer les références du marché."
+                           FontSize="10" TextColor="#C4B8AA" />
+                </VerticalStackLayout>
+                <Button x:Name="AdminButton" Grid.Column="1"
+                        Text="OUVRIR  ›" FontSize="12" FontAttributes="Bold"
+                        Padding="16,12" CornerRadius="10"
+                        BackgroundColor="{StaticResource Orange}" TextColor="#17100A"
+                        VerticalOptions="Center" Clicked="OnAdminClicked" />
+            </Grid>
+        </Border>
 
         <Label Grid.Row="4" Text="{Binding Message}"
                TextColor="{StaticResource Gris}" FontSize="12" />
@@ -132,7 +177,7 @@
             </CollectionView.ItemsLayout>
 
             <CollectionView.EmptyView>
-                <Label Text="Cliquez sur Afficher mes cartes pour charger votre collection."
+                <Label Text="Votre collection est vide."
                        TextColor="{StaticResource Gris}"
                        HorizontalTextAlignment="Center" />
             </CollectionView.EmptyView>
