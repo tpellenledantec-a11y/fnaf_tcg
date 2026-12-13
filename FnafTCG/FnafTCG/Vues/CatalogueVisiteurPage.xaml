@@ -39,58 +39,58 @@
 
         <!-- Recherche et filtres du catalogue (fusion de guest-catalog et catalog-search-filters) -->
         <VerticalStackLayout Grid.Row="1" Spacing="8">
-          <SearchBar Placeholder="Rechercher une carte..." PlaceholderColor="#77727D" TextColor="White" BackgroundColor="#171519" TextChanged="OnSearchTextChanged" />
-          <HorizontalStackLayout Spacing="7">
-            <Button x:Name="RarityFilterButton" Text="Toutes les raretés ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnRarityFilterClicked" />
-            <Button x:Name="PriceFilterButton" Text="Prix ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnPriceFilterClicked" />
-            <Button x:Name="SortFilterButton" Text="Trier ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnSortFilterClicked" />
-          </HorizontalStackLayout>
-          <CollectionView ItemsSource="{Binding CatalogueFiltree}" HeightRequest="520">
-            <CollectionView.Header>
-                <VerticalStackLayout Spacing="8" Margin="0,0,0,12">
-                    <Label Text="Cartes disponibles sur le marché" FontSize="16"
+            <SearchBar Placeholder="Rechercher une carte..." PlaceholderColor="#77727D" TextColor="White" BackgroundColor="#171519" TextChanged="OnSearchTextChanged" />
+            <HorizontalStackLayout Spacing="7">
+                <Button x:Name="RarityFilterButton" Text="Toutes les raretés ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnRarityFilterClicked" />
+                <Button x:Name="PriceFilterButton" Text="Prix ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnPriceFilterClicked" />
+                <Button x:Name="SortFilterButton" Text="Trier ▾" Style="{StaticResource BoutonFiltre}" Clicked="OnSortFilterClicked" />
+            </HorizontalStackLayout>
+            <CollectionView ItemsSource="{Binding CatalogueFiltree}" HeightRequest="520">
+                <CollectionView.Header>
+                    <VerticalStackLayout Spacing="8" Margin="0,0,0,12">
+                        <Label Text="Cartes disponibles sur le marché" FontSize="16"
                            FontAttributes="Bold" TextColor="White" />
-                    <Label Text="{Binding Message}" TextColor="{StaticResource Gris}" />
-                    <ActivityIndicator IsRunning="{Binding EstOccupe}"
+                        <Label Text="{Binding Message}" TextColor="{StaticResource Gris}" />
+                        <ActivityIndicator IsRunning="{Binding EstOccupe}"
                                        IsVisible="{Binding EstOccupe}" />
-                </VerticalStackLayout>
-            </CollectionView.Header>
-            <CollectionView.ItemsLayout>
-                <GridItemsLayout Orientation="Vertical" Span="{OnIdiom Phone=1, Tablet=2, Desktop=3}"
+                    </VerticalStackLayout>
+                </CollectionView.Header>
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="{OnIdiom Phone=1, Tablet=2, Desktop=3}"
                                  HorizontalItemSpacing="12" VerticalItemSpacing="12" />
-            </CollectionView.ItemsLayout>
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="modeles:Carte">
-                    <Border BackgroundColor="{StaticResource Fond}"
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="modeles:Carte">
+                        <Border BackgroundColor="{StaticResource Fond}"
                             Stroke="{StaticResource Bordure}"
                             StrokeShape="RoundRectangle 12" Padding="0">
-                        <VerticalStackLayout Spacing="6">
-                            <Image Source="{Binding ImageUrl}" HeightRequest="110"
+                            <VerticalStackLayout Spacing="6">
+                                <Image Source="{Binding ImageUrl}" HeightRequest="110"
                                    Aspect="AspectFill" />
-                            <Grid ColumnDefinitions="*,Auto" Padding="10,0">
-                                <Label FontSize="11" TextColor="{StaticResource Orange}">
-                                    <Label.FormattedText>
-                                        <FormattedString>
-                                            <Span Text="#" />
-                                            <Span Text="{Binding Modele}" />
-                                            <Span Text=" • " />
-                                            <Span Text="{Binding Rarete}" />
-                                        </FormattedString>
-                                    </Label.FormattedText>
-                                </Label>
-                                <Label Grid.Column="1" FontSize="11" TextColor="White"
+                                <Grid ColumnDefinitions="*,Auto" Padding="10,0">
+                                    <Label FontSize="11" TextColor="{StaticResource Orange}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="#" />
+                                                <Span Text="{Binding Modele}" />
+                                                <Span Text=" • " />
+                                                <Span Text="{Binding Rarete}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                    <Label Grid.Column="1" FontSize="11" TextColor="White"
                                        Text="{Binding Quote.PriceText}" />
-                            </Grid>
-                            <Label Text="{Binding Marque}" FontAttributes="Bold"
+                                </Grid>
+                                <Label Text="{Binding Marque}" FontAttributes="Bold"
                                    TextColor="White" Padding="10,0" />
-                            <Button Text="Voir la fiche" FontSize="11" Margin="10,0,10,10"
+                                <Button Text="Voir la fiche" FontSize="11" Margin="10,0,10,10"
                                     BackgroundColor="#F59E0B" TextColor="#100D08"
                                     CornerRadius="7" Clicked="OnOpenCardDetailClicked" />
-                        </VerticalStackLayout>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-          </CollectionView>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
         </VerticalStackLayout>
     </Grid>
 </ContentPage>
