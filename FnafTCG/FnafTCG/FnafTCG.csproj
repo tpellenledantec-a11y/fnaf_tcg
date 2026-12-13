@@ -66,6 +66,9 @@
 
 
 	<ItemGroup>
+	  <Compile Update="Vues\CatalogueMarchePage.xaml.cs">
+	    <DependentUpon>CatalogueMarchePage.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Vues\CatalogueVisiteurPage.xaml.cs">
 	    <DependentUpon>CatalogueVisiteurPage.xaml</DependentUpon>
 	  </Compile>
