@@ -81,7 +81,7 @@
                                 <Label Grid.Column="1" FontSize="11" TextColor="White"
                                        Text="{Binding Quote.PriceText}" />
                             </Grid>
-                            <Label Text="{Binding Libelle}" FontAttributes="Bold"
+                            <Label Text="{Binding Marque}" FontAttributes="Bold"
                                    TextColor="White" Padding="10,0" />
                             <Button Text="Voir la fiche" FontSize="11" Margin="10,0,10,10"
                                     BackgroundColor="#F59E0B" TextColor="#100D08"

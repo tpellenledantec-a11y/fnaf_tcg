@@ -177,8 +177,9 @@ public partial class CartesVueModele : ObservableObject
         return rarete?.ToUpper() switch
         {
             "RARE" => Color.FromArgb("#3B82F6"),
-            "EPIC" => Color.FromArgb("#9B59F6"),
-            "LEGENDARY" => Color.FromArgb("#FFD700"),
+            "ÉPIQUE" => Color.FromArgb("#9B59F6"),
+            "LÉGENDAIRE" => Color.FromArgb("#FFD700"),
+            "SECRET" => Color.FromArgb("#E879F9"),
             _ => Color.FromArgb("#8A8A93")
         };
     }
@@ -198,11 +199,12 @@ public partial class CartesVueModele : ObservableObject
     private int CompterEpic()
     {
         int total = 0;
+        string epiques = "Épique";
         foreach (CartePossedee cartePossedee in CartesPossedees)
         {
             string? rarete = cartePossedee.Carte.Rarete?.ToUpper();
             
-            if (rarete == "EPIC")
+            if (rarete == epiques.ToUpper())
                 total++;
         }
         return total;
@@ -210,10 +212,11 @@ public partial class CartesVueModele : ObservableObject
     private int CompterLedandaire()
     {
         int total = 0;
+        string legendaire = "Légendaire";
         foreach (CartePossedee cartePossedee in CartesPossedees)
         {
             string? rarete = cartePossedee.Carte.Rarete?.ToUpper();
-            if (rarete == "LEGENDARY")
+            if (rarete == legendaire.ToUpper())
                 total++;
         }
         return total;
