@@ -115,9 +115,9 @@
 
     <Grid
         Padding="16,16,16,8"
-        RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+        RowDefinitions="Auto,*">
 
-        <!-- 1. En-tête -->
+        <!-- 1. En-tête (reste fixe en haut) -->
         <Grid
             Grid.Row="0"
             ColumnDefinitions="Auto,*,92"
@@ -134,9 +134,9 @@
             <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
                 <Label Text="FICHE CARTE" FontSize="9" CharacterSpacing="1.5"
                        TextColor="#F59E0B" FontAttributes="Bold"/>
-                <Label Text="{Binding CartePossedee.Carte.Modele}" FontSize="18"
+                <Label Text="{Binding CartePossedee.Carte.Marque}" FontSize="18"
                        FontAttributes="Bold" TextColor="White" LineBreakMode="TailTruncation"/>
-                <Label Text="{Binding CartePossedee.Carte.Marque}" FontSize="11"
+                <Label Text="{Binding CartePossedee.Carte.Modele}" FontSize="11"
                        TextColor="#A1A1AA"/>
                 <Label Text="{Binding CartePossedee.Carte.Rarete}" FontSize="10"
                        TextColor="#F59E0B"/>
@@ -148,222 +148,197 @@
             </Border>
         </Grid>
 
-        <!-- 2. Prix courant et variation -->
-        <Grid
+        <!-- Zone scrollable globale -->
+        <ScrollView
             Grid.Row="1"
-            ColumnDefinitions="*,Auto"
-            ColumnSpacing="8"
-            Margin="0,0,0,20">
+            VerticalScrollBarVisibility="Default">
 
-            <VerticalStackLayout Spacing="6">
+            <VerticalStackLayout Spacing="0">
 
-                <Label
-                    Text="COTATION DU MARCHÉ"
-                    FontSize="11"
-                    FontAttributes="Bold"
-                    TextColor="#73798C"/>
-
-                <Label
-                    x:Name="TxtCurrentPrice"
-                    Text="{Binding CurrentPriceText}"
-                    FontSize="32"
-                    FontAttributes="Bold"
-                    TextColor="#FFAE19"/>
-            </VerticalStackLayout>
-
-            <VerticalStackLayout
-                Grid.Column="1"
-                Spacing="4"
-                HorizontalOptions="End"
-                VerticalOptions="End">
-
-                <Label
-                    x:Name="TxtPriceChange"
-                    Text="{Binding PriceChangeText}"
-                    TextColor="{Binding PriceChangeColor}"
-                    FontSize="13"
-                    FontAttributes="Bold"
-                    HorizontalTextAlignment="End"/>
-
-                <HorizontalStackLayout
-                    Spacing="0"
-                    HorizontalOptions="End">
-
-                    <Label
-                        Text=""
-                        FontSize="13"
-                        TextColor="#73798C"/>
-
-                    <Label
-                        x:Name="TxtVolume"
-                        Text="{Binding UpdatedAtText}"
-                        FontSize="13"
-                        TextColor="#A0A5B5"/>
-                </HorizontalStackLayout>
-            </VerticalStackLayout>
-        </Grid>
-
-        <!-- 3. Filtres -->
-        <Grid
-            Grid.Row="2"
-            ColumnDefinitions="*,*,*,*"
-            Margin="0,0,0,16">
-
-            <Button
-                x:Name="BtnFilter24h"
-                Grid.Column="0"
-                Text="24h"
-                CommandParameter="24h"
-                Style="{StaticResource ActiveTimeFilterButtonStyle}"
-                Clicked="FilterButton_Clicked"/>
-
-            <Button
-                x:Name="BtnFilter7d"
-                Grid.Column="1"
-                Text="7j"
-                CommandParameter="7d"
-                Style="{StaticResource TimeFilterButtonStyle}"
-                Clicked="FilterButton_Clicked"/>
-
-            <Button
-                x:Name="BtnFilter30d"
-                Grid.Column="2"
-                Text="30j"
-                CommandParameter="30d"
-                Style="{StaticResource TimeFilterButtonStyle}"
-                Clicked="FilterButton_Clicked"/>
-
-            <Button
-                x:Name="BtnFilter1y"
-                Grid.Column="3"
-                Text="1an"
-                CommandParameter="1y"
-                Style="{StaticResource TimeFilterButtonStyle}"
-                Clicked="FilterButton_Clicked"/>
-        </Grid>
-
-        <!-- 4. Graphique -->
-        <Border
-            Grid.Row="3"
-            HeightRequest="180"
-            Margin="0,0,0,24"
-            Padding="12"
-            BackgroundColor="#181A1F"
-            StrokeThickness="0"
-            StrokeShape="RoundRectangle 12">
-
-            <Grid RowDefinitions="*,Auto" RowSpacing="8">
-
-                <GraphicsView
-                    x:Name="PriceChart"
-                    HorizontalOptions="Fill"
-                    VerticalOptions="Fill"
-                    InputTransparent="True"/>
-
+                <!-- 2. Prix courant et variation -->
                 <Grid
-                    Grid.Row="1"
-                    ColumnDefinitions="*,*,*,*,*">
+                    ColumnDefinitions="*,Auto"
+                    ColumnSpacing="8"
+                    Margin="0,0,0,20">
 
-                    <Label
-                        x:Name="AxisLabel0"
-                        Grid.Column="0"
-                        FontSize="10"
-                        TextColor="#555A68"
-                        HorizontalTextAlignment="Start"/>
+                    <VerticalStackLayout Spacing="6">
 
-                    <Label
-                        x:Name="AxisLabel1"
+                        <Label
+                            Text="COTATION DU MARCHÉ"
+                            FontSize="11"
+                            FontAttributes="Bold"
+                            TextColor="#73798C"/>
+
+                        <Label
+                            x:Name="TxtCurrentPrice"
+                            Text="{Binding CurrentPriceText}"
+                            FontSize="32"
+                            FontAttributes="Bold"
+                            TextColor="#FFAE19"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout
                         Grid.Column="1"
-                        FontSize="10"
-                        TextColor="#555A68"
-                        HorizontalTextAlignment="Center"/>
+                        Spacing="4"
+                        HorizontalOptions="End"
+                        VerticalOptions="End">
 
-                    <Label
-                        x:Name="AxisLabel2"
-                        Grid.Column="2"
-                        FontSize="10"
-                        TextColor="#555A68"
-                        HorizontalTextAlignment="Center"/>
+                        <Label
+                            x:Name="TxtPriceChange"
+                            Text="{Binding PriceChangeText}"
+                            TextColor="{Binding PriceChangeColor}"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="End"/>
 
-                    <Label
-                        x:Name="AxisLabel3"
-                        Grid.Column="3"
-                        FontSize="10"
-                        TextColor="#555A68"
-                        HorizontalTextAlignment="Center"/>
+                        <HorizontalStackLayout
+                            Spacing="0"
+                            HorizontalOptions="End">
 
-                    <Label
-                        x:Name="AxisLabel4"
-                        Grid.Column="4"
-                        FontSize="10"
-                        TextColor="#555A68"
-                        HorizontalTextAlignment="End"/>
+                            <Label
+                                Text=""
+                                FontSize="13"
+                                TextColor="#73798C"/>
+
+                            <Label
+                                x:Name="TxtVolume"
+                                Text="{Binding UpdatedAtText}"
+                                FontSize="13"
+                                TextColor="#A0A5B5"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
                 </Grid>
-            </Grid>
-        </Border>
 
-        <VerticalStackLayout Grid.Row="4" Spacing="6" Margin="0,0,0,12">
-            <Button Text="Actualiser le cours"
-                    Command="{Binding ChargerQuotesCommand}"
-                    IsEnabled="{Binding EstDisponible}" />
-            <ActivityIndicator IsRunning="{Binding EstOccupe}"
-                               IsVisible="{Binding EstOccupe}" />
-            <Label Text="{Binding Message}" TextColor="#F87171" />
-            <Label Text="Actualisation toutes les 10 s. L'API conserve les 120 dernières cotations (environ 20 min). Le prix de vente d'une offre est indépendant du cours."
-                   FontSize="11" TextColor="#9EA3B0" />
-        </VerticalStackLayout>
+                <!-- 3. Filtres -->
+                <Grid
+                    ColumnDefinitions="*,*,*,*"
+                    Margin="0,0,0,16">
 
-        <!-- 5. Historique des cotations -->
-        <Grid Grid.Row="5" RowDefinitions="Auto,*" RowSpacing="12">
+                    <Button
+                        x:Name="BtnFilter24h"
+                        Grid.Column="0"
+                        Text="24h"
+                        CommandParameter="24h"
+                        Style="{StaticResource ActiveTimeFilterButtonStyle}"
+                        Clicked="FilterButton_Clicked"/>
 
-            <Label
-                Text="Historique des cotations"
-                FontSize="16"
-                FontAttributes="Bold"/>
+                    <Button
+                        x:Name="BtnFilter7d"
+                        Grid.Column="1"
+                        Text="7j"
+                        CommandParameter="7d"
+                        Style="{StaticResource TimeFilterButtonStyle}"
+                        Clicked="FilterButton_Clicked"/>
 
-            <CollectionView
-                x:Name="TradeHistoryListView"
-                Grid.Row="1"
-                ItemsSource="{Binding Quotes}"
-                BackgroundColor="Transparent"
-                SelectionMode="None"
-                VerticalOptions="Fill"
-                VerticalScrollBarVisibility="Default">
+                    <Button
+                        x:Name="BtnFilter30d"
+                        Grid.Column="2"
+                        Text="30j"
+                        CommandParameter="30d"
+                        Style="{StaticResource TimeFilterButtonStyle}"
+                        Clicked="FilterButton_Clicked"/>
 
-                <CollectionView.EmptyView>
-                    <Label
-                        Text="Aucune cotation disponible."
-                        TextColor="#73798C"
-                        Margin="0,16"/>
-                </CollectionView.EmptyView>
+                    <Button
+                        x:Name="BtnFilter1y"
+                        Grid.Column="3"
+                        Text="1an"
+                        CommandParameter="1y"
+                        Style="{StaticResource TimeFilterButtonStyle}"
+                        Clicked="FilterButton_Clicked"/>
+                </Grid>
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="modeles:Quote">
+                <!-- 4. Graphique -->
+                <Border
+                    HeightRequest="180"
+                    Margin="0,0,0,24"
+                    Padding="12"
+                    BackgroundColor="#181A1F"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12">
+
+                    <Grid RowDefinitions="*,Auto" RowSpacing="8">
+
+                        <GraphicsView
+                            x:Name="PriceChart"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Fill"
+                            InputTransparent="True"/>
 
                         <Grid
-                            Padding="0,8"
-                            ColumnDefinitions="*,Auto"
-                            ColumnSpacing="12">
+                            Grid.Row="1"
+                            ColumnDefinitions="*,*,*,*,*">
 
-                            <Label
-                                Text="{Binding TimestampText}"
-                                FontSize="14"
-                                VerticalOptions="Center" />
-
-                            <Label
-                                Grid.Column="1"
-                                Text="{Binding PriceText}"
-                                TextColor="#FFFFFF"
-                                FontSize="14"
-                                FontAttributes="Bold"
-                                VerticalOptions="Center"
-                                HorizontalTextAlignment="End"/>
+                            <Label x:Name="AxisLabel0" Grid.Column="0" FontSize="10" TextColor="#555A68" HorizontalTextAlignment="Start"/>
+                            <Label x:Name="AxisLabel1" Grid.Column="1" FontSize="10" TextColor="#555A68" HorizontalTextAlignment="Center"/>
+                            <Label x:Name="AxisLabel2" Grid.Column="2" FontSize="10" TextColor="#555A68" HorizontalTextAlignment="Center"/>
+                            <Label x:Name="AxisLabel3" Grid.Column="3" FontSize="10" TextColor="#555A68" HorizontalTextAlignment="Center"/>
+                            <Label x:Name="AxisLabel4" Grid.Column="4" FontSize="10" TextColor="#555A68" HorizontalTextAlignment="End"/>
                         </Grid>
+                    </Grid>
+                </Border>
 
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-        </Grid>
+                <VerticalStackLayout Spacing="6" Margin="0,0,0,12">
+                    <Button Text="Actualiser le cours"
+                            Command="{Binding ChargerQuotesCommand}"
+                            IsEnabled="{Binding EstDisponible}" />
+                    <ActivityIndicator IsRunning="{Binding EstOccupe}"
+                                       IsVisible="{Binding EstOccupe}" />
+                    <Label Text="{Binding Message}" TextColor="#F87171" />
+                    <Label Text="Actualisation toutes les 10 s. L'API conserve les 120 dernières cotations (environ 20 min). Le prix de vente d'une offre est indépendant du cours."
+                           FontSize="11" TextColor="#9EA3B0" />
+                </VerticalStackLayout>
 
+                <!-- 5. Historique des cotations -->
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Historique des cotations"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+
+                    <CollectionView
+                        x:Name="TradeHistoryListView"
+                        ItemsSource="{Binding Quotes}"
+                        BackgroundColor="Transparent"
+                        SelectionMode="None"
+                        VerticalScrollBarVisibility="Never">
+
+                        <CollectionView.EmptyView>
+                            <Label
+                                Text="Aucune cotation disponible."
+                                TextColor="#73798C"
+                                Margin="0,16"/>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="modeles:Quote">
+
+                                <Grid
+                                    Padding="0,8"
+                                    ColumnDefinitions="*,Auto"
+                                    ColumnSpacing="12">
+
+                                    <Label
+                                        Text="{Binding TimestampText}"
+                                        FontSize="14"
+                                        VerticalOptions="Center" />
+
+                                    <Label
+                                        Grid.Column="1"
+                                        Text="{Binding PriceText}"
+                                        TextColor="#FFFFFF"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        VerticalOptions="Center"
+                                        HorizontalTextAlignment="End"/>
+                                </Grid>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
     </Grid>
 </ContentPage>
