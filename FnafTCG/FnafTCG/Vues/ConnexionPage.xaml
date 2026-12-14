@@ -44,175 +44,41 @@
     Opacity="0.15"
     StrokeShape="RoundRectangle 60" />
 
-                        <!-- Tête de Freddy (dessinée en XAML) -->
-                        <Grid
-    WidthRequest="64"
-    HeightRequest="68"
+                        <!-- Contours de Freddy (taille agrandie, monochrome, sans ombres ni dégradés) -->
+                        <Path
+    WidthRequest="76"
+    HeightRequest="71"
     HorizontalOptions="Center"
-    VerticalOptions="Center">
-
-                            <!-- Oreille gauche -->
-                            <Ellipse
-        WidthRequest="16"
-        HeightRequest="16"
-        Fill="#6B4226"
-        Stroke="#3E2312"
-        StrokeThickness="1.5"
-        HorizontalOptions="Start"
-        VerticalOptions="Start"
-        Margin="4,10,0,0" />
-                            <Ellipse
-        WidthRequest="8"
-        HeightRequest="8"
-        Fill="#A67B5B"
-        HorizontalOptions="Start"
-        VerticalOptions="Start"
-        Margin="8,14,0,0" />
-
-                            <!-- Oreille droite -->
-                            <Ellipse
-        WidthRequest="16"
-        HeightRequest="16"
-        Fill="#6B4226"
-        Stroke="#3E2312"
-        StrokeThickness="1.5"
-        HorizontalOptions="End"
-        VerticalOptions="Start"
-        Margin="0,10,4,0" />
-                            <Ellipse
-        WidthRequest="8"
-        HeightRequest="8"
-        Fill="#A67B5B"
-        HorizontalOptions="End"
-        VerticalOptions="Start"
-        Margin="0,14,8,0" />
-
-                            <!-- Base du visage -->
-                            <RoundRectangle
-        WidthRequest="44"
-        HeightRequest="44"
-        CornerRadius="18"
-        Fill="#7A4B2A"
-        Stroke="#3E2312"
-        StrokeThickness="1.5"
-        HorizontalOptions="Center"
-        VerticalOptions="End"
-        Margin="0,0,0,4" />
-
-                            <!-- Haut-de-forme (Chapeau) -->
-                            <BoxView
-        WidthRequest="20"
-        HeightRequest="13"
-        Color="#1A1A1A"
-        HorizontalOptions="Center"
-        VerticalOptions="Start"
-        Margin="0,2,0,0" />
-                            <!-- Ruban du chapeau -->
-                            <BoxView
-        WidthRequest="20"
-        HeightRequest="3"
-        Color="#4A2545"
-        HorizontalOptions="Center"
-        VerticalOptions="Start"
-        Margin="0,11,0,0" />
-                            <!-- Bord du chapeau -->
-                            <RoundRectangle
-        WidthRequest="30"
-        HeightRequest="4"
-        CornerRadius="2"
-        Fill="#1A1A1A"
-        HorizontalOptions="Center"
-        VerticalOptions="Start"
-        Margin="0,13,0,0" />
-
-                            <!-- Sourcils -->
-                            <BoxView
-        WidthRequest="10"
-        HeightRequest="3"
-        Color="#1A1A1A"
-        Rotation="12"
-        HorizontalOptions="Center"
-        VerticalOptions="Center"
-        Margin="-18,-8,0,0" />
-                            <BoxView
-        WidthRequest="10"
-        HeightRequest="3"
-        Color="#1A1A1A"
-        Rotation="-12"
-        HorizontalOptions="Center"
-        VerticalOptions="Center"
-        Margin="18,-8,0,0" />
-
-                            <!-- Yeux (orbite noire + pupille brillante) -->
-                            <Ellipse
-        WidthRequest="10"
-        HeightRequest="10"
-        Fill="#111111"
-        HorizontalOptions="Center"
-        VerticalOptions="Center"
-        Margin="-16,2,0,0" />
-                            <Ellipse
-        WidthRequest="4"
-        HeightRequest="4"
-        Fill="#FFA500"
-        HorizontalOptions="Center"
-        VerticalOptions="Center"
-        Margin="-16,2,0,0" />
-
-                            <Ellipse
-        WidthRequest="10"
-        HeightRequest="10"
-        Fill="#111111"
-        HorizontalOptions="Center"
-        VerticalOptions="Center"
-        Margin="16,2,0,0" />
-                            <Ellipse
-        WidthRequest="4"
-        HeightRequest="4"
-        Fill="#FFA500"
-        HorizontalOptions="Center"
-        VerticalOptions="Center"
-        Margin="16,2,0,0" />
-
-                            <!-- Museau -->
-                            <RoundRectangle
-        WidthRequest="28"
-        HeightRequest="16"
-        CornerRadius="8"
-        Fill="#A67B5B"
-        HorizontalOptions="Center"
-        VerticalOptions="End"
-        Margin="0,0,0,8" />
-
-                            <!-- Nez -->
-                            <RoundRectangle
-        WidthRequest="10"
-        HeightRequest="6"
-        CornerRadius="3"
-        Fill="#1A1A1A"
-        HorizontalOptions="Center"
-        VerticalOptions="End"
-        Margin="0,0,0,19" />
-
-                            <!-- Bouche / Dents -->
-                            <BoxView
-        WidthRequest="16"
-        HeightRequest="4"
-        Color="#1A1A1A"
-        HorizontalOptions="Center"
-        VerticalOptions="End"
-        Margin="0,0,0,10" />
-                            <HorizontalStackLayout
-        HorizontalOptions="Center"
-        VerticalOptions="End"
-        Spacing="2"
-        Margin="0,0,0,10">
-                                <BoxView WidthRequest="3" HeightRequest="3" Color="#E0E0E0" />
-                                <BoxView WidthRequest="3" HeightRequest="3" Color="#E0E0E0" />
-                                <BoxView WidthRequest="3" HeightRequest="3" Color="#E0E0E0" />
-                            </HorizontalStackLayout>
-
-                        </Grid>
+    VerticalOptions="Center"
+    Aspect="Uniform"
+    Stroke="#FFA500"
+    StrokeThickness="2"
+    StrokeLineCap="Round"
+    StrokeLineJoin="Round"
+    Fill="Transparent"
+    Data="
+        M 25,13 L 24.2,4.5 Q 31,3 37.8,4.5 L 37,13 Z
+        M 20.8,15.5 Q 31,14 41.2,15.5 L 41.8,18 Q 31,16.5 20.2,18 Z
+        M 21.2,18 L 20.8,21.5 M 40.8,18 L 41.2,21.5
+        M 20.8,20 Q 11,15 7.5,21 Q 5,26.5 11.2,30 Q 17,31.5 20,27.2
+        M 17,23.5 Q 13.2,21 10.8,23.5 Q 9.8,26.5 13.5,27.5 Q 16,27.5 17,25
+        M 41.2,20 Q 51,15 54.5,21 Q 57,26.5 50.8,30 Q 45,31.5 42,27.2
+        M 45,23.5 Q 48.8,21 51.2,23.5 Q 52.2,26.5 48.5,27.5 Q 46,27.5 45,25
+        M 20,21.5 Q 14.2,29.8 14.8,38 Q 10.8,41.5 13,46.8 Q 14.8,50.2 19,51.2 Q 20.2,56.2 31,56.2 Q 41.8,56.2 43,51.2 Q 47.2,50.2 49,46.8 Q 51.2,41.5 47.2,38 Q 47.8,29.8 42,21.5
+        M 20,27.2 Q 24,25.8 27.2,27.2 L 27.2,28.8 Q 24,27.8 20,28.8 Z
+        M 42,27.2 Q 38,25.8 34.8,27.2 L 34.8,28.8 Q 38,27.8 42,28.8 Z
+        M 20.2,32.5 Q 25,30 28.8,34 Q 28.8,39 24.5,40 Q 20.2,39 20.2,32.5
+        M 24.2,34.8 A 1.9,1.9 0 1,0 24.3,34.8
+        M 41.8,32.5 Q 37,30 33.2,34 Q 33.2,39 37.5,40 Q 41.8,39 41.8,32.5
+        M 37.8,34.8 A 1.9,1.9 0 1,0 37.9,34.8
+        M 26.5,39.5 Q 31,38 35.5,39.5 Q 36.5,43 31,44 Q 25.5,43 26.5,39.5
+        M 31,44 L 31,49.8
+        M 31,44 Q 19,42.5 17.2,47.2 Q 17.2,51.2 24.5,51.2 Q 29,51.2 31,48.8
+        M 31,44 Q 43,42.5 44.8,47.2 Q 44.8,51.2 37.5,51.2 Q 33,51.2 31,48.8
+        M 21,45.8 L 21,46.5 M 24.2,46.4 L 24.2,47.1
+        M 41,45.8 L 41,46.5 M 37.8,46.4 L 37.8,47.1
+        M 19.5,50.8 Q 24.8,54 31,54 Q 37.2,54 42.5,50.8
+        M 22.8,51.5 L 22.8,53.6 M 27,52.2 L 27,54 M 31,52.2 L 31,54 M 35,52.2 L 35,54 M 39.2,51.5 L 39.2,53.6" />
 
                     </Grid>
 
