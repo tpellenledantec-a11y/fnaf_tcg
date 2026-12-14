@@ -37,44 +37,182 @@
 
                         <!-- Halo autour du logo -->
                         <Border
-                            Margin="-7"
-                            BackgroundColor="Transparent"
-                            Stroke="#FFA500"
-                            StrokeThickness="1"
-                            Opacity="0.15"
-                            StrokeShape="RoundRectangle 60" />
+    Margin="-7"
+    BackgroundColor="Transparent"
+    Stroke="#FFA500"
+    StrokeThickness="1"
+    Opacity="0.15"
+    StrokeShape="RoundRectangle 60" />
 
-                        <!-- Visage -->
-                        <VerticalStackLayout
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"
-                            Spacing="2">
+                        <!-- Tête de Freddy (dessinée en XAML) -->
+                        <Grid
+    WidthRequest="64"
+    HeightRequest="68"
+    HorizontalOptions="Center"
+    VerticalOptions="Center">
 
+                            <!-- Oreille gauche -->
+                            <Ellipse
+        WidthRequest="16"
+        HeightRequest="16"
+        Fill="#6B4226"
+        Stroke="#3E2312"
+        StrokeThickness="1.5"
+        HorizontalOptions="Start"
+        VerticalOptions="Start"
+        Margin="4,10,0,0" />
+                            <Ellipse
+        WidthRequest="8"
+        HeightRequest="8"
+        Fill="#A67B5B"
+        HorizontalOptions="Start"
+        VerticalOptions="Start"
+        Margin="8,14,0,0" />
+
+                            <!-- Oreille droite -->
+                            <Ellipse
+        WidthRequest="16"
+        HeightRequest="16"
+        Fill="#6B4226"
+        Stroke="#3E2312"
+        StrokeThickness="1.5"
+        HorizontalOptions="End"
+        VerticalOptions="Start"
+        Margin="0,10,4,0" />
+                            <Ellipse
+        WidthRequest="8"
+        HeightRequest="8"
+        Fill="#A67B5B"
+        HorizontalOptions="End"
+        VerticalOptions="Start"
+        Margin="0,14,8,0" />
+
+                            <!-- Base du visage -->
+                            <RoundRectangle
+        WidthRequest="44"
+        HeightRequest="44"
+        CornerRadius="18"
+        Fill="#7A4B2A"
+        Stroke="#3E2312"
+        StrokeThickness="1.5"
+        HorizontalOptions="Center"
+        VerticalOptions="End"
+        Margin="0,0,0,4" />
+
+                            <!-- Haut-de-forme (Chapeau) -->
+                            <BoxView
+        WidthRequest="20"
+        HeightRequest="13"
+        Color="#1A1A1A"
+        HorizontalOptions="Center"
+        VerticalOptions="Start"
+        Margin="0,2,0,0" />
+                            <!-- Ruban du chapeau -->
+                            <BoxView
+        WidthRequest="20"
+        HeightRequest="3"
+        Color="#4A2545"
+        HorizontalOptions="Center"
+        VerticalOptions="Start"
+        Margin="0,11,0,0" />
+                            <!-- Bord du chapeau -->
+                            <RoundRectangle
+        WidthRequest="30"
+        HeightRequest="4"
+        CornerRadius="2"
+        Fill="#1A1A1A"
+        HorizontalOptions="Center"
+        VerticalOptions="Start"
+        Margin="0,13,0,0" />
+
+                            <!-- Sourcils -->
+                            <BoxView
+        WidthRequest="10"
+        HeightRequest="3"
+        Color="#1A1A1A"
+        Rotation="12"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Margin="-18,-8,0,0" />
+                            <BoxView
+        WidthRequest="10"
+        HeightRequest="3"
+        Color="#1A1A1A"
+        Rotation="-12"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Margin="18,-8,0,0" />
+
+                            <!-- Yeux (orbite noire + pupille brillante) -->
+                            <Ellipse
+        WidthRequest="10"
+        HeightRequest="10"
+        Fill="#111111"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Margin="-16,2,0,0" />
+                            <Ellipse
+        WidthRequest="4"
+        HeightRequest="4"
+        Fill="#FFA500"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Margin="-16,2,0,0" />
+
+                            <Ellipse
+        WidthRequest="10"
+        HeightRequest="10"
+        Fill="#111111"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Margin="16,2,0,0" />
+                            <Ellipse
+        WidthRequest="4"
+        HeightRequest="4"
+        Fill="#FFA500"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Margin="16,2,0,0" />
+
+                            <!-- Museau -->
+                            <RoundRectangle
+        WidthRequest="28"
+        HeightRequest="16"
+        CornerRadius="8"
+        Fill="#A67B5B"
+        HorizontalOptions="Center"
+        VerticalOptions="End"
+        Margin="0,0,0,8" />
+
+                            <!-- Nez -->
+                            <RoundRectangle
+        WidthRequest="10"
+        HeightRequest="6"
+        CornerRadius="3"
+        Fill="#1A1A1A"
+        HorizontalOptions="Center"
+        VerticalOptions="End"
+        Margin="0,0,0,19" />
+
+                            <!-- Bouche / Dents -->
+                            <BoxView
+        WidthRequest="16"
+        HeightRequest="4"
+        Color="#1A1A1A"
+        HorizontalOptions="Center"
+        VerticalOptions="End"
+        Margin="0,0,0,10" />
                             <HorizontalStackLayout
-                                HorizontalOptions="Center"
-                                Spacing="14">
-
-                                <Ellipse
-                                    WidthRequest="5"
-                                    HeightRequest="5"
-                                    Fill="#FFA500" />
-
-                                <Ellipse
-                                    WidthRequest="5"
-                                    HeightRequest="5"
-                                    Fill="#FFA500" />
-
+        HorizontalOptions="Center"
+        VerticalOptions="End"
+        Spacing="2"
+        Margin="0,0,0,10">
+                                <BoxView WidthRequest="3" HeightRequest="3" Color="#E0E0E0" />
+                                <BoxView WidthRequest="3" HeightRequest="3" Color="#E0E0E0" />
+                                <BoxView WidthRequest="3" HeightRequest="3" Color="#E0E0E0" />
                             </HorizontalStackLayout>
 
-                            <Label
-                                Text="⌢"
-                                FontSize="34"
-                                FontAttributes="Bold"
-                                TextColor="#FFA500"
-                                HorizontalTextAlignment="Center"
-                                VerticalTextAlignment="Center" />
-
-                        </VerticalStackLayout>
+                        </Grid>
 
                     </Grid>
 
